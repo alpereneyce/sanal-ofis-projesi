@@ -2,7 +2,7 @@
 <html lang="tr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com/v1/forecast; base-uri 'none'; form-action 'none'">
 <title>Panel · Kıyı</title>
 <style>
 *{box-sizing:border-box}
@@ -153,6 +153,162 @@ dialog{padding:21px}}
 #desktop li{padding:5px 0}
 #folder{display:inline-block;background:#174c49;color:white;padding:12px 20px;border-radius:28px;font-weight:600}
 [data-theme=dark] #folder{background:#a9dfce;color:#102224}
+#assignForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) auto;gap:14px;align-items:end;margin-top:22px}
+#assignForm :is(input,select){display:block;width:100%;min-width:0;font:inherit;color:inherit;border:1px solid #869994;border-radius:10px;padding:11px;margin-top:6px;background:#fffefa}
+[data-theme=dark] #assignForm :is(input,select){background:#193133}
+#assignForm :is(input,select):focus-visible{outline:3px solid #c55015;outline-offset:3px}
+#assignForm label{font-weight:600;min-width:0}
+#assignForm :is(input,select){font-weight:400}
+#newOffice{grid-column:1/-1;grid-row:2}
+#assign{background:#174c49;color:#fffefa}
+[data-theme=dark] #assign{background:#a9dfce;color:#102224}
+#assignStatus:not(:empty){margin-top:14px}
+.role{border:1px solid #94a49e66;border-radius:15px;padding:19px;min-width:0}
+.role h3{margin:0 0 8px;font-size:20px}
+.role p,.role small{font-size:14px}
+.role li{flex-wrap:wrap;align-items:center}
+.role li div{min-width:0;flex:1 1 155px}
+.role small{display:block;margin-top:3px}
+#tasks .owner{width:100%;padding-left:30px}
+@media(max-width:700px){#assignForm{grid-template-columns:minmax(0,1fr)}#info>.detail{padding:16px}.role{padding:14px}}
+.watch{border:1px solid #94a49e66;border-radius:16px;padding:20px;margin:22px 0}
+.watch h3{margin-top:0}
+.watch p{font-size:15px;overflow-wrap:anywhere}
+.watchControls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.watchControls button:disabled{opacity:.58;cursor:default}
+#watchStart{background:#174c49;color:#fffefa}
+[data-theme=dark] #watchStart{background:#a9dfce;color:#102224}
+#watchStatus{font-weight:600}
+#watchLast{font-size:14px}
+.watchTable{overflow:auto;max-height:400px;margin-top:14px}
+.watchTable table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}
+.watchTable :is(td,th){padding:11px 9px;border-bottom:1px solid #94a49e66;overflow-wrap:anywhere}
+.watchTable th{background:#ebefe8;position:sticky;top:0}
+[data-theme=dark] .watchTable th{background:#315354}
+.watchState{display:inline-block;padding:4px 10px;border-radius:18px;background:#edeee9;color:#394546;font-size:14px;font-weight:600;white-space:nowrap}
+.watchState[data-state="yapılıyor"]{background:#ffe4c4;color:#683410}
+.watchState[data-state="testte"]{background:#e6e3f6;color:#44367a}
+.watchState[data-state="bitti"]{background:#dceee5;color:#134c36}
+@media(max-width:700px){
+.watch{padding:14px}
+.watchTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.watchTable table,.watchTable tbody{display:block}
+.watchTable tr{display:grid;grid-template-columns:auto 1fr;border-top:1px solid #94a49e66;padding:10px 0;gap:5px}
+.watchTable td{padding:0;border:0}
+.watchTable td:first-child:before{content:'#'}
+.watchTable td:nth-child(n+3){grid-column:2}
+}
+#assistantStatus{font-size:15px;margin:16px 0}
+#assistantView .board{margin-top:16px;align-items:stretch}
+#assistantView .role{display:flex;flex-direction:column;gap:12px}
+#assistantView label{font-size:19px;font-weight:600}
+#assistantView button{margin-top:auto;align-self:flex-start}
+#assistantView button:disabled{cursor:default;opacity:.65}
+#notePicker{width:100%;min-width:0;border:1px solid #869994;border-radius:12px;background:#fffefa;color:inherit;padding:11px;font:inherit}
+[data-theme=dark] #notePicker{background:#193133}
+#notePicker:focus-visible{outline:3px solid #c55015;outline-offset:3px}
+#notePreview,#answer{white-space:pre-wrap;overflow-wrap:anywhere}
+#notePreview{max-height:160px;overflow:auto}
+.answerBox{margin-top:18px;border-radius:15px;background:#eef2ec;padding:20px}
+[data-theme=dark] .answerBox{background:#213f41}
+.answerBox h3{margin-top:0}
+#answer{color:inherit;line-height:1.7}
+#examples{display:flex;gap:8px;flex-wrap:wrap}
+#examples button{font-size:14px;padding:8px 12px;text-align:left}
+#city{width:100%;min-width:0;border:1px solid #869994;border-radius:12px;background:#fffefa;color:inherit;padding:11px;font:inherit}
+[data-theme=dark] #city{background:#193133}
+#city:focus-visible{outline:3px solid #c55015;outline-offset:3px}
+.confirmation{padding:14px;border:1px solid #869994;border-radius:12px;overflow-wrap:anywhere}
+.confirmation .actions{justify-content:flex-start;margin-top:12px}
+.confirmation .actions button{white-space:normal}
+.confirmation button:last-child{background:#174c49;color:white}
+[data-theme=dark] .confirmation button:last-child{background:#a9dfce;color:#102224}
+#taskResult,#weatherResult{white-space:pre-wrap;overflow-wrap:anywhere}
+#taskResult:empty,#weatherResult:empty{display:none}
+#backup h2{margin-top:0}
+#backup{margin-top:26px}
+#backup p{margin:8px 0;overflow-wrap:anywhere}
+.backupActions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0}
+#backupFile{display:block;font:inherit;color:inherit;width:100%;margin-top:5px}
+#backupFile::file-selector-button{font:inherit;border-radius:18px;border:1px solid #869994;margin-right:10px;padding:8px 12px;cursor:pointer}
+.backupActions label{min-width:0;max-width:100%}
+#backupStatus:not(:empty){font-weight:600;margin-top:15px}
+#backupSummary{white-space:pre-wrap}
+#backup .actions{justify-content:flex-start}
+#backup .confirmation{margin-top:16px}
+main.officeMode{padding-top:18px}
+main.officeMode .hero{background:none;min-height:0;padding:0;position:relative;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:space-between}
+.officeMode .hero :is(.art,#eyebrow,time){display:none}
+.officeMode .hero h1{font-size:clamp(29px,3.3vw,42px);margin:0}
+#pauseOffice{padding:9px 16px;font-size:14px}
+#pixelOffice{margin-top:13px}
+.roomWindow{overflow:auto;border-radius:15px;box-shadow:0 5px 0 #542e2950,0 14px 30px #35190016;scrollbar-color:#896250 #eac79f}
+.roomStage{isolation:isolate;position:relative;aspect-ratio:16/9;min-width:760px;container-type:inline-size;background:#cc9864}
+#roomArt,#roomArt>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+#pixelOffice .worker{position:absolute;width:6.25%;height:13.34%;padding:0;border:0;background:none;transform:translate(-50%,-100%);border-radius:10%;overflow:visible;touch-action:manipulation;color:#301b1b;cursor:pointer;outline-offset:3px}
+.worker .sprite{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.worker .nameTag,.worker .speech{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.16;font-family:'Segoe UI',sans-serif;font-weight:700;box-shadow:0 .23cqw 0 #401c2150}
+.worker .nameTag{top:101%;padding:.3cqw 1.05cqw .45cqw;background:#40251e;color:#fffdf4;border-radius:4cqw;font-size:1.58cqw}
+.worker .speech{bottom:110%;font-size:1.48cqw;background:#fffef9;color:#221817;padding:.5cqw .85cqw;border-radius:1cqw;border:.23cqw solid #281b19}
+.speech:before,.speech:after{position:absolute;content:'';left:50%;top:100%;transform:translateX(-50%);border:.96cqw solid transparent;border-top-color:#281b19}
+.speech:after{border-width:.68cqw;border-top-color:#fffef9;margin-top:-.13cqw}
+#pixelOffice .worker:is(:focus-visible,:hover){z-index:99!important;outline:3px solid #fffcdf;box-shadow:0 0 0 6px #054e4c}
+.worker:is(:focus-visible,:hover) .nameTag{background:#034c49}
+.worker[data-action=walk] .speech{visibility:hidden}
+.worker[data-action=walk] .sprite{transform:scaleX(var(--face,1))}
+.worker:not([data-action=work]) .workTools,.worker:not([data-action=coffee]) .coffeeTools,.worker:not([data-action=walk]) .walkTools{display:none}
+.worker .breathe{animation:deskBob 2s steps(2,end) infinite}
+.worker .eyes{animation:deskBlink 5s steps(1,end) infinite;transform-origin:12px 12px}
+.worker .leftHand{animation:deskTap .74s steps(2,end) infinite}
+.worker .rightHand{animation:deskTap .74s steps(2,end) infinite reverse}
+.worker .cup{animation:deskSip 4s steps(3,end) infinite}
+.worker .steam{animation:deskSteam 1.3s steps(3,end) infinite}
+.worker[data-action=walk] .footA,.worker[data-action=walk] .swingB{animation:deskStep .52s steps(2,end) infinite}
+.worker[data-action=walk] .footB,.worker[data-action=walk] .swingA{animation:deskStep .52s steps(2,end) infinite reverse}
+.worker[data-action=walk] .breathe{animation-duration:.4s}
+.worker .sprite *{animation-delay:var(--offset,0s)}
+#pixelOffice.paused .roomStage *{animation-play-state:paused!important}
+@keyframes deskBob{50%{transform:translateY(-1px)}}
+@keyframes deskTap{35%,62%{transform:translateY(-2px)}}
+@keyframes deskBlink{0%,96%,100%{transform:scaleY(1)}97%,99%{transform:scaleY(.15)}}
+@keyframes deskSip{0%,40%,88%,100%{transform:translate(0,0)}56%,73%{transform:translate(-3px,-6px)}}
+@keyframes deskSteam{0%{opacity:0;transform:translateY(1px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-3px)}}
+@keyframes deskStep{0%,100%{transform:translate(-1px,-2px)}50%{transform:translate(1px,0)}}
+.roomCaption{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:19px;font-size:14px;flex-wrap:wrap}
+.roomCaption p{font-size:inherit}
+#roleLinks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:15px}
+#roleLinks button{display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;border-radius:14px;border-color:#94a49e77;padding:10px;font-size:15px;line-height:1.3}
+#roleLinks svg{height:40px;width:33px;flex:none}
+#roleLinks :is(.walkTools,.coffeeTools){display:none}
+#roleLinks .sprite *{animation:none}
+#roleLinks small{display:block;font-size:12px;font-weight:400}
+#roles .selectedRole{outline:3px solid #3a8a77;outline-offset:2px}
+#returnOffice{margin-top:20px}
+.shiftHint{display:none}
+@media(max-width:1000px){#roleLinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:835px){.shiftHint{display:inline}.roomWindow{border-radius:10px}.roomCaption{margin-top:13px;font-size:13px}}
+@media(max-width:550px){#roleLinks{grid-template-columns:repeat(2,minmax(0,1fr))}#pauseOffice{font-size:12px;padding:9px 10px}#roleLinks button{padding:7px;gap:6px}}
+.bossBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+#bossJump{margin-left:auto}
+#pixelOffice .bossPrimary{color:white;background:#174c49;border-color:#174c49}
+[data-theme=dark] #pixelOffice .bossPrimary{color:#143a36;background:#9cdece;border-color:#9cdece}
+#pixelOffice .bossPrimary:hover{filter:brightness(1.17)}
+#bossDesk{margin-top:28px;border-radius:20px;border:1px solid #94a49e88;padding:clamp(15px,3vw,28px);background:#4384710b;scroll-margin-top:20px;overflow-wrap:anywhere}
+#bossDesk h2{margin:0 auto 0 0;font-size:30px}
+#bossDesk p{font-size:15px;max-width:85ch;margin:12px 0}
+#bossDesk textarea{font:inherit;width:100%;resize:vertical;padding:13px;border:1px solid #869994;border-radius:12px;color:inherit;background:transparent;margin:6px 0}
+#bossDesk input{accent-color:#174c49;width:18px;height:18px;flex:none;margin:2px 0}
+#bossDesk .consent{display:flex;gap:9px;font-size:14px;align-items:flex-start;margin-bottom:16px}
+#bossDesk button:disabled{opacity:.5;cursor:not-allowed}
+#bossDesk pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 15px;max-height:24rem;overflow:auto}
+#bossDesk article{margin-top:16px}
+#bossDesk h3{font-size:15px}
+#bossStatus{border-radius:14px;background:#6cab9426;font-size:14px;padding:5px 12px;font-weight:600}
+#bossStage{font-size:14px;font-weight:600}
+#bossStage:empty{display:none}
+#pixelOffice .worker[data-live=true] .speech,#pixelOffice .worker[data-live=true] .nameTag{background:#0e5952;color:white;border-color:#063835}
+#roleLinks button[data-live=true]{border:2px solid #42a790;background:#42a79022}
+@media(max-width:550px){#bossJump{margin-left:0}.bossBar button{font-size:13px}.bossBar{gap:8px}}
 </style>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs>
@@ -198,9 +354,44 @@ dialog{padding:21px}}
 <div class="label" id="eyebrow"></div>
 <h1 tabindex="-1"></h1>
 <time></time>
+<button id="pauseOffice" type="button" aria-pressed="false" hidden>Hareketi durdur</button>
 </section>
-<section id="home">
+<section id="pixelOffice" aria-label="Piksel ofis" hidden>
+<div class="bossBar" style="margin-bottom:12px"><span id="bossStage"></span><button class="bossPrimary" id="bossJump" type="button">Patron Masası · Emir ver ↓</button></div>
+<div class="roomWindow" role="region" aria-label="Sanal ofis sahnesi" tabindex="0">
+<div class="roomStage">
+<div id="roomArt" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" shape-rendering="crispEdges" aria-hidden="true"><defs><pattern id="rmfloor" patternUnits="userSpaceOnUse" width="144" height="60"><rect x="0" y="0" width="144" height="60" fill="#b47747"/><rect x="-47" y="1" width="47" height="11" fill="#db9c60"/><rect x="-47" y="1" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="-47" y="2" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="-46" y="6" width="15" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-32" y="5" width="8" height="1" fill="#a8603e" opacity="0.15"/><rect x="-38" y="10" width="16" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-23" y="5" width="2" height="1" fill="#a8603e" opacity="0.15"/><rect x="1" y="1" width="47" height="11" fill="#dfa265"/><rect x="1" y="1" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="1" y="2" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="3" y="5" width="4" height="1" fill="#fff0ad" opacity="0.15"/><rect x="24" y="3" width="3" height="1" fill="#a8603e" opacity="0.15"/><rect x="22" y="3" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="6" y="9" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="49" y="1" width="47" height="11" fill="#dfa265"/><rect x="49" y="1" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="49" y="2" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="67" y="6" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="57" y="8" width="7" height="1" fill="#a8603e" opacity="0.15"/><rect x="62" y="5" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="69" y="7" width="13" height="1" fill="#a8603e" opacity="0.15"/><rect x="97" y="1" width="47" height="11" fill="#e0a162"/><rect x="97" y="1" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="97" y="2" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="117" y="5" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="115" y="7" width="14" height="1" fill="#a8603e" opacity="0.15"/><rect x="110" y="4" width="11" height="1" fill="#fff0ad" opacity="0.15"/><rect x="111" y="6" width="8" height="1" fill="#a8603e" opacity="0.15"/><rect x="-30" y="13" width="47" height="11" fill="#e5ad6c"/><rect x="-30" y="13" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="-30" y="14" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="-14" y="20" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-17" y="22" width="2" height="1" fill="#a8603e" opacity="0.15"/><rect x="-27" y="15" width="8" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-27" y="20" width="3" height="1" fill="#a8603e" opacity="0.15"/><rect x="18" y="13" width="47" height="11" fill="#e5aa69"/><rect x="18" y="13" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="18" y="14" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="29" y="15" width="13" height="1" fill="#fff0ad" opacity="0.15"/><rect x="32" y="22" width="4" height="1" fill="#a8603e" opacity="0.15"/><rect x="40" y="21" width="15" height="1" fill="#fff0ad" opacity="0.15"/><rect x="25" y="16" width="10" height="1" fill="#a8603e" opacity="0.15"/><rect x="66" y="13" width="47" height="11" fill="#df9f60"/><rect x="66" y="13" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="66" y="14" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="87" y="16" width="5" height="1" fill="#fff0ad" opacity="0.15"/><rect x="93" y="16" width="8" height="1" fill="#a8603e" opacity="0.15"/><rect x="68" y="17" width="8" height="1" fill="#fff0ad" opacity="0.15"/><rect x="69" y="20" width="12" height="1" fill="#a8603e" opacity="0.15"/><rect x="114" y="13" width="47" height="11" fill="#e0a162"/><rect x="114" y="13" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="114" y="14" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="123" y="16" width="11" height="1" fill="#fff0ad" opacity="0.15"/><rect x="119" y="21" width="6" height="1" fill="#a8603e" opacity="0.15"/><rect x="124" y="19" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="141" y="17" width="9" height="1" fill="#a8603e" opacity="0.15"/><rect x="-6" y="25" width="47" height="11" fill="#e5ad6c"/><rect x="-6" y="25" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="-6" y="26" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="7" y="31" width="11" height="1" fill="#fff0ad" opacity="0.15"/><rect x="8" y="29" width="16" height="1" fill="#a8603e" opacity="0.15"/><rect x="3" y="32" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="16" y="29" width="10" height="1" fill="#a8603e" opacity="0.15"/><rect x="42" y="25" width="47" height="11" fill="#dfa265"/><rect x="42" y="25" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="42" y="26" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="67" y="34" width="14" height="1" fill="#fff0ad" opacity="0.15"/><rect x="53" y="34" width="2" height="1" fill="#a8603e" opacity="0.15"/><rect x="56" y="27" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="52" y="31" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="90" y="25" width="47" height="11" fill="#dfa265"/><rect x="90" y="25" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="90" y="26" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="117" y="27" width="10" height="1" fill="#fff0ad" opacity="0.15"/><rect x="111" y="32" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="115" y="34" width="16" height="1" fill="#fff0ad" opacity="0.15"/><rect x="114" y="33" width="8" height="1" fill="#a8603e" opacity="0.15"/><rect x="138" y="25" width="47" height="11" fill="#db9c60"/><rect x="138" y="25" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="138" y="26" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="150" y="33" width="10" height="1" fill="#fff0ad" opacity="0.15"/><rect x="154" y="32" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="154" y="28" width="13" height="1" fill="#fff0ad" opacity="0.15"/><rect x="153" y="30" width="11" height="1" fill="#a8603e" opacity="0.15"/><rect x="-38" y="37" width="47" height="11" fill="#dfa265"/><rect x="-38" y="37" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="-38" y="38" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="-34" y="40" width="12" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-32" y="40" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="-12" y="43" width="10" height="1" fill="#fff0ad" opacity="0.15"/><rect x="-26" y="40" width="2" height="1" fill="#a8603e" opacity="0.15"/><rect x="10" y="37" width="47" height="11" fill="#e0a162"/><rect x="10" y="37" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="10" y="38" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="15" y="44" width="14" height="1" fill="#fff0ad" opacity="0.15"/><rect x="14" y="41" width="11" height="1" fill="#a8603e" opacity="0.15"/><rect x="30" y="42" width="14" height="1" fill="#fff0ad" opacity="0.15"/><rect x="24" y="44" width="11" height="1" fill="#a8603e" opacity="0.15"/><rect x="58" y="37" width="47" height="11" fill="#dfa265"/><rect x="58" y="37" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="58" y="38" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="85" y="45" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="79" y="44" width="8" height="1" fill="#a8603e" opacity="0.15"/><rect x="73" y="44" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="71" y="46" width="4" height="1" fill="#a8603e" opacity="0.15"/><rect x="106" y="37" width="47" height="11" fill="#df9f60"/><rect x="106" y="37" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="106" y="38" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="133" y="46" width="13" height="1" fill="#fff0ad" opacity="0.15"/><rect x="113" y="46" width="11" height="1" fill="#a8603e" opacity="0.15"/><rect x="125" y="45" width="3" height="1" fill="#fff0ad" opacity="0.15"/><rect x="113" y="42" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="-15" y="49" width="47" height="11" fill="#df9f60"/><rect x="-15" y="49" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="-15" y="50" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="0" y="58" width="8" height="1" fill="#fff0ad" opacity="0.15"/><rect x="0" y="58" width="5" height="1" fill="#a8603e" opacity="0.15"/><rect x="-3" y="52" width="12" height="1" fill="#fff0ad" opacity="0.15"/><rect x="8" y="53" width="13" height="1" fill="#a8603e" opacity="0.15"/><rect x="33" y="49" width="47" height="11" fill="#e5aa69"/><rect x="33" y="49" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="33" y="50" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="36" y="54" width="15" height="1" fill="#fff0ad" opacity="0.15"/><rect x="60" y="55" width="12" height="1" fill="#a8603e" opacity="0.15"/><rect x="44" y="58" width="9" height="1" fill="#fff0ad" opacity="0.15"/><rect x="47" y="51" width="10" height="1" fill="#a8603e" opacity="0.15"/><rect x="81" y="49" width="47" height="11" fill="#df9f60"/><rect x="81" y="49" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="81" y="50" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="83" y="51" width="8" height="1" fill="#fff0ad" opacity="0.15"/><rect x="106" y="54" width="15" height="1" fill="#a8603e" opacity="0.15"/><rect x="85" y="52" width="7" height="1" fill="#fff0ad" opacity="0.15"/><rect x="98" y="53" width="2" height="1" fill="#a8603e" opacity="0.15"/><rect x="129" y="49" width="47" height="11" fill="#e0a162"/><rect x="129" y="49" width="47" height="1" fill="#ffd391" opacity="0.62"/><rect x="129" y="50" width="1" height="9" fill="#f8c985" opacity="0.67"/><rect x="135" y="54" width="7" height="1" fill="#fff0ad" opacity="0.15"/><rect x="140" y="51" width="9" height="1" fill="#a8603e" opacity="0.15"/><rect x="146" y="54" width="10" height="1" fill="#fff0ad" opacity="0.15"/><rect x="142" y="58" width="7" height="1" fill="#a8603e" opacity="0.15"/></pattern><pattern id="rmwall" patternUnits="userSpaceOnUse" width="14" height="48"><rect x="0" y="0" width="14" height="48" fill="#f2ce96"/><rect x="0" y="0" width="1" height="48" fill="#dfb57e"/><rect x="1" y="0" width="1" height="48" fill="#f9dfa8"/><rect x="7" y="0" width="2" height="48" fill="#edc48b"/></pattern><g id="rmpot"><rect x="1" y="21" width="17" height="3" fill="#663527" opacity="0.26"/><rect x="4" y="15" width="11" height="8" fill="#713c30"/><rect x="5" y="15" width="9" height="7" fill="#b6593e"/><rect x="6" y="15" width="3" height="6" fill="#e48a50"/><rect x="3" y="13" width="13" height="4" fill="#82412e"/><rect x="4" y="14" width="11" height="2" fill="#cb704a"/><rect x="4" y="14" width="11" height="1" fill="#ffb766"/><rect x="8" y="6" width="2" height="8" fill="#425638"/><rect x="3" y="5" width="6" height="4" fill="#2b694b"/><rect x="4" y="4" width="4" height="6" fill="#2b694b"/><rect x="4" y="4" width="3" height="2" fill="#608f45"/><rect x="3" y="5" width="2" height="2" fill="#608f45"/><rect x="11" y="6" width="6" height="4" fill="#2b6047"/><rect x="12" y="5" width="4" height="6" fill="#2b6047"/><rect x="12" y="5" width="3" height="2" fill="#76a443"/><rect x="11" y="6" width="2" height="2" fill="#76a443"/><rect x="7" y="1" width="6" height="4" fill="#438446"/><rect x="8" y="0" width="4" height="6" fill="#438446"/><rect x="8" y="0" width="3" height="2" fill="#a6c74f"/><rect x="7" y="1" width="2" height="2" fill="#a6c74f"/><rect x="1" y="9" width="6" height="4" fill="#41804e"/><rect x="2" y="8" width="4" height="6" fill="#41804e"/><rect x="2" y="8" width="3" height="2" fill="#7cb650"/><rect x="1" y="9" width="2" height="2" fill="#7cb650"/><rect x="9" y="9" width="6" height="4" fill="#28674a"/><rect x="10" y="8" width="4" height="6" fill="#28674a"/><rect x="10" y="8" width="3" height="2" fill="#5f9d45"/><rect x="9" y="9" width="2" height="2" fill="#5f9d45"/><rect x="5" y="7" width="6" height="4" fill="#559545"/><rect x="6" y="6" width="4" height="6" fill="#559545"/><rect x="6" y="6" width="3" height="2" fill="#bad15c"/><rect x="5" y="7" width="2" height="2" fill="#bad15c"/></g><g id="rmbooks"><rect x="2" y="3" width="54" height="41" fill="#6a3328" opacity="0.18"/><rect x="1" y="2" width="54" height="41" fill="#5d3027" opacity="0.2"/><rect x="0" y="0" width="54" height="41" fill="#57312a"/><rect x="1" y="1" width="52" height="39" fill="#633c34"/><rect x="1" y="1" width="52" height="1" fill="#cf8051"/><rect x="1" y="39" width="52" height="1" fill="#985033"/><rect x="3" y="6" width="4" height="11" fill="#4e998b"/><rect x="3" y="6" width="1" height="11" fill="#ffebbd" opacity="0.32"/><rect x="3" y="8" width="4" height="1" fill="#f5cd8b"/><rect x="3" y="14" width="4" height="1" fill="#563340"/><rect x="8" y="7" width="4" height="10" fill="#795178"/><rect x="8" y="7" width="1" height="10" fill="#ffebbd" opacity="0.32"/><rect x="8" y="9" width="4" height="1" fill="#f5cd8b"/><rect x="13" y="4" width="4" height="13" fill="#55829a"/><rect x="13" y="4" width="1" height="13" fill="#ffebbd" opacity="0.32"/><rect x="13" y="6" width="4" height="1" fill="#f5cd8b"/><rect x="18" y="6" width="4" height="11" fill="#4e998b"/><rect x="18" y="6" width="1" height="11" fill="#ffebbd" opacity="0.32"/><rect x="18" y="8" width="4" height="1" fill="#f5cd8b"/><rect x="18" y="14" width="4" height="1" fill="#563340"/><rect x="23" y="4" width="4" height="13" fill="#c95748"/><rect x="23" y="4" width="1" height="13" fill="#ffebbd" opacity="0.32"/><rect x="23" y="6" width="4" height="1" fill="#f5cd8b"/><rect x="28" y="4" width="4" height="13" fill="#795178"/><rect x="28" y="4" width="1" height="13" fill="#ffebbd" opacity="0.32"/><rect x="28" y="6" width="4" height="1" fill="#f5cd8b"/><rect x="33" y="3" width="4" height="14" fill="#e7a638"/><rect x="33" y="3" width="1" height="14" fill="#ffebbd" opacity="0.32"/><rect x="33" y="5" width="4" height="1" fill="#f5cd8b"/><rect x="33" y="14" width="4" height="1" fill="#563340"/><rect x="38" y="7" width="4" height="10" fill="#c95748"/><rect x="38" y="7" width="1" height="10" fill="#ffebbd" opacity="0.32"/><rect x="38" y="9" width="4" height="1" fill="#f5cd8b"/><rect x="43" y="8" width="4" height="9" fill="#795178"/><rect x="43" y="8" width="1" height="9" fill="#ffebbd" opacity="0.32"/><rect x="43" y="10" width="4" height="1" fill="#f5cd8b"/><rect x="48" y="8" width="4" height="9" fill="#795178"/><rect x="48" y="8" width="1" height="9" fill="#ffebbd" opacity="0.32"/><rect x="48" y="10" width="4" height="1" fill="#f5cd8b"/><rect x="48" y="14" width="4" height="1" fill="#563340"/><rect x="1" y="17" width="52" height="3" fill="#75402e"/><rect x="2" y="18" width="50" height="1" fill="#c57c46"/><rect x="2" y="18" width="50" height="1" fill="#ffd58c"/><rect x="2" y="18" width="50" height="1" fill="#9c5436"/><rect x="3" y="22" width="4" height="12" fill="#f1cf89"/><rect x="3" y="22" width="1" height="12" fill="#ffebbd" opacity="0.32"/><rect x="3" y="24" width="4" height="1" fill="#f5cd8b"/><rect x="3" y="31" width="4" height="1" fill="#563340"/><rect x="8" y="22" width="4" height="12" fill="#795178"/><rect x="8" y="22" width="1" height="12" fill="#ffebbd" opacity="0.32"/><rect x="8" y="24" width="4" height="1" fill="#f5cd8b"/><rect x="13" y="21" width="4" height="13" fill="#e7a638"/><rect x="13" y="21" width="1" height="13" fill="#ffebbd" opacity="0.32"/><rect x="13" y="23" width="4" height="1" fill="#f5cd8b"/><rect x="18" y="24" width="4" height="10" fill="#f1cf89"/><rect x="18" y="24" width="1" height="10" fill="#ffebbd" opacity="0.32"/><rect x="18" y="26" width="4" height="1" fill="#f5cd8b"/><rect x="18" y="31" width="4" height="1" fill="#563340"/><rect x="23" y="22" width="4" height="12" fill="#4e998b"/><rect x="23" y="22" width="1" height="12" fill="#ffebbd" opacity="0.32"/><rect x="23" y="24" width="4" height="1" fill="#f5cd8b"/><rect x="28" y="21" width="4" height="13" fill="#4e998b"/><rect x="28" y="21" width="1" height="13" fill="#ffebbd" opacity="0.32"/><rect x="28" y="23" width="4" height="1" fill="#f5cd8b"/><rect x="33" y="20" width="4" height="14" fill="#795178"/><rect x="33" y="20" width="1" height="14" fill="#ffebbd" opacity="0.32"/><rect x="33" y="22" width="4" height="1" fill="#f5cd8b"/><rect x="33" y="31" width="4" height="1" fill="#563340"/><rect x="38" y="25" width="4" height="9" fill="#795178"/><rect x="38" y="25" width="1" height="9" fill="#ffebbd" opacity="0.32"/><rect x="38" y="27" width="4" height="1" fill="#f5cd8b"/><rect x="43" y="23" width="4" height="11" fill="#55829a"/><rect x="43" y="23" width="1" height="11" fill="#ffebbd" opacity="0.32"/><rect x="43" y="25" width="4" height="1" fill="#f5cd8b"/><rect x="48" y="23" width="4" height="11" fill="#c95748"/><rect x="48" y="23" width="1" height="11" fill="#ffebbd" opacity="0.32"/><rect x="48" y="25" width="4" height="1" fill="#f5cd8b"/><rect x="48" y="31" width="4" height="1" fill="#563340"/><rect x="1" y="34" width="52" height="3" fill="#75402e"/><rect x="2" y="35" width="50" height="1" fill="#c57c46"/><rect x="2" y="35" width="50" height="1" fill="#ffd58c"/><rect x="2" y="35" width="50" height="1" fill="#9c5436"/></g><g id="rmview"><rect x="2" y="3" width="85" height="35" fill="#6a3328" opacity="0.18"/><rect x="1" y="2" width="85" height="35" fill="#5d3027" opacity="0.2"/><rect x="0" y="0" width="85" height="35" fill="#793e30"/><rect x="1" y="1" width="83" height="33" fill="#86ccd5"/><rect x="1" y="1" width="83" height="1" fill="#b96a42"/><rect x="3" y="14" width="79" height="14" fill="#b2e1dc"/><rect x="8" y="11" width="18" height="3" fill="#fff8da"/><rect x="12" y="8" width="11" height="4" fill="#fff8da"/><rect x="15" y="6" width="5" height="2" fill="#fff8da"/><rect x="55" y="15" width="21" height="3" fill="#fff9d8"/><rect x="62" y="11" width="9" height="4" fill="#fff9d8"/><rect x="3" y="21" width="7" height="10" fill="#81b791"/><rect x="4" y="22" width="5" height="9" fill="#93b751"/><rect x="9" y="22" width="7" height="9" fill="#81b791"/><rect x="10" y="23" width="5" height="8" fill="#5d9c79"/><rect x="15" y="24" width="7" height="7" fill="#81b791"/><rect x="16" y="25" width="5" height="6" fill="#659e70"/><rect x="21" y="20" width="7" height="11" fill="#81b791"/><rect x="22" y="21" width="5" height="10" fill="#5d9c79"/><rect x="27" y="23" width="7" height="8" fill="#81b791"/><rect x="28" y="24" width="5" height="7" fill="#5d9c79"/><rect x="33" y="24" width="7" height="7" fill="#81b791"/><rect x="34" y="25" width="5" height="6" fill="#5d9c79"/><rect x="39" y="21" width="7" height="10" fill="#81b791"/><rect x="40" y="22" width="5" height="9" fill="#93b751"/><rect x="45" y="20" width="7" height="11" fill="#81b791"/><rect x="46" y="21" width="5" height="10" fill="#5d9c79"/><rect x="51" y="23" width="7" height="8" fill="#81b791"/><rect x="52" y="24" width="5" height="7" fill="#659e70"/><rect x="57" y="26" width="7" height="5" fill="#81b791"/><rect x="58" y="27" width="5" height="4" fill="#5d9c79"/><rect x="63" y="25" width="7" height="6" fill="#81b791"/><rect x="64" y="26" width="5" height="5" fill="#5d9c79"/><rect x="69" y="20" width="7" height="11" fill="#81b791"/><rect x="70" y="21" width="5" height="10" fill="#93b751"/><rect x="75" y="27" width="7" height="4" fill="#81b791"/><rect x="76" y="28" width="5" height="3" fill="#659e70"/><rect x="1" y="1" width="2" height="31" fill="#a15f3d"/><rect x="82" y="1" width="2" height="31" fill="#985035"/><rect x="41" y="1" width="3" height="31" fill="#844734"/><rect x="42" y="1" width="1" height="31" fill="#ca8553"/><rect x="2" y="17" width="81" height="2" fill="#985335"/><rect x="-2" y="31" width="89" height="5" fill="#75402e"/><rect x="-1" y="32" width="87" height="3" fill="#c57c46"/><rect x="-1" y="32" width="87" height="1" fill="#ffd58c"/><rect x="-1" y="34" width="87" height="1" fill="#9c5436"/><rect x="1" y="1" width="10" height="10" fill="#bd5b3c"/><rect x="3" y="1" width="3" height="11" fill="#e88449"/><rect x="2" y="10" width="7" height="8" fill="#a84f39"/><rect x="3" y="18" width="6" height="13" fill="#c36544"/><rect x="2" y="17" width="8" height="2" fill="#fbc267"/><rect x="75" y="1" width="10" height="10" fill="#bd5b3c"/><rect x="77" y="1" width="3" height="11" fill="#e88449"/><rect x="76" y="10" width="7" height="8" fill="#a84f39"/><rect x="77" y="18" width="6" height="13" fill="#c36544"/><rect x="76" y="17" width="8" height="2" fill="#fbc267"/></g><pattern id="rmrug" patternUnits="userSpaceOnUse" width="16" height="4"><rect x="0" y="1" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="1" y="2" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="0" y="3" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="4" y="1" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="5" y="2" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="4" y="3" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="8" y="1" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="9" y="2" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="8" y="3" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="12" y="1" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="13" y="2" width="2" height="1" fill="#fff1b6" opacity="0.55"/><rect x="12" y="3" width="2" height="1" fill="#fff1b6" opacity="0.55"/></pattern><g id="rmmug"><rect x="1" y="4" width="6" height="2" fill="#713a2a" opacity="0.45"/><rect x="4" y="1" width="4" height="4" fill="#f9d49a"/><rect x="5" y="2" width="2" height="2" fill="#af6b42"/><rect x="0" y="0" width="6" height="5" fill="#fff1c5"/><rect x="1" y="0" width="4" height="1" fill="#6e4233"/><rect x="4" y="1" width="2" height="4" fill="#d7b37d"/></g><g id="rmpaper"><rect x="1" y="1" width="10" height="8" fill="#784934" opacity="0.37"/><rect x="0" y="0" width="10" height="8" fill="#fff2c9"/><rect x="1" y="2" width="7" height="1" fill="#6ba7aa"/><rect x="1" y="4" width="5" height="1" fill="#ba7c63"/><rect x="1" y="6" width="7" height="1" fill="#b2ad94"/></g><g id="rmseat"><rect x="2" y="3" width="16" height="13" fill="#6a3328" opacity="0.18"/><rect x="1" y="2" width="16" height="13" fill="#5d3027" opacity="0.2"/><rect x="0" y="0" width="16" height="13" fill="#364446"/><rect x="1" y="1" width="14" height="11" fill="#2c5e61"/><rect x="1" y="1" width="14" height="1" fill="#8bb6a1"/><rect x="1" y="11" width="14" height="1" fill="#254854"/><rect x="2" y="3" width="12" height="7" fill="#4d8c84"/><rect x="3" y="4" width="10" height="1" fill="#77b1a0"/></g><g id="rmboard"><rect x="2" y="3" width="48" height="29" fill="#6a3328" opacity="0.18"/><rect x="1" y="2" width="48" height="29" fill="#5d3027" opacity="0.2"/><rect x="0" y="0" width="48" height="29" fill="#76412c"/><rect x="1" y="1" width="46" height="27" fill="#b3764d"/><rect x="1" y="1" width="46" height="1" fill="#e3aa67"/><rect x="1" y="27" width="46" height="1" fill="#945231"/><rect x="5" y="7" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="4" y="6" width="8" height="7" fill="#ffe286"/><rect x="7" y="5" width="2" height="2" fill="#904736"/><rect x="16" y="5" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="15" y="4" width="8" height="7" fill="#fff2d3"/><rect x="18" y="3" width="2" height="2" fill="#904736"/><rect x="29" y="9" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="28" y="8" width="8" height="7" fill="#70b4ad"/><rect x="31" y="7" width="2" height="2" fill="#904736"/><rect x="38" y="5" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="37" y="4" width="8" height="7" fill="#e98369"/><rect x="40" y="3" width="2" height="2" fill="#904736"/><rect x="11" y="18" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="10" y="17" width="8" height="7" fill="#85bdb2"/><rect x="13" y="16" width="2" height="2" fill="#904736"/><rect x="23" y="16" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="22" y="15" width="8" height="7" fill="#e28674"/><rect x="25" y="14" width="2" height="2" fill="#904736"/><rect x="36" y="19" width="8" height="7" fill="#6f3924" opacity="0.32"/><rect x="35" y="18" width="8" height="7" fill="#f9df80"/><rect x="38" y="17" width="2" height="2" fill="#904736"/></g><g id="rmclock"><rect x="0" y="2" width="18" height="14" fill="#653b2e"/><rect x="2" y="0" width="14" height="18" fill="#653b2e"/><rect x="2" y="3" width="14" height="12" fill="#fff1c2"/><rect x="3" y="2" width="12" height="14" fill="#fff1c2"/><rect x="8" y="4" width="2" height="6" fill="#714337"/><rect x="9" y="9" width="5" height="1" fill="#714337"/><rect x="8" y="8" width="2" height="2" fill="#bc4939"/></g></defs><g transform="scale(2)"><rect x="0" y="0" width="480" height="270" fill="url(#rmfloor)"/><rect x="0" y="0" width="480" height="45" fill="url(#rmwall)"/><rect x="0" y="30" width="480" height="16" fill="#a86642"/><rect x="0" y="31" width="480" height="2" fill="#dd9358"/><rect x="0" y="33" width="1" height="11" fill="#875137"/><rect x="1" y="33" width="1" height="11" fill="#c07c4d"/><rect x="19" y="33" width="1" height="11" fill="#875137"/><rect x="20" y="33" width="1" height="11" fill="#c07c4d"/><rect x="38" y="33" width="1" height="11" fill="#875137"/><rect x="39" y="33" width="1" height="11" fill="#c07c4d"/><rect x="57" y="33" width="1" height="11" fill="#875137"/><rect x="58" y="33" width="1" height="11" fill="#c07c4d"/><rect x="76" y="33" width="1" height="11" fill="#875137"/><rect x="77" y="33" width="1" height="11" fill="#c07c4d"/><rect x="95" y="33" width="1" height="11" fill="#875137"/><rect x="96" y="33" width="1" height="11" fill="#c07c4d"/><rect x="114" y="33" width="1" height="11" fill="#875137"/><rect x="115" y="33" width="1" height="11" fill="#c07c4d"/><rect x="133" y="33" width="1" height="11" fill="#875137"/><rect x="134" y="33" width="1" height="11" fill="#c07c4d"/><rect x="152" y="33" width="1" height="11" fill="#875137"/><rect x="153" y="33" width="1" height="11" fill="#c07c4d"/><rect x="171" y="33" width="1" height="11" fill="#875137"/><rect x="172" y="33" width="1" height="11" fill="#c07c4d"/><rect x="190" y="33" width="1" height="11" fill="#875137"/><rect x="191" y="33" width="1" height="11" fill="#c07c4d"/><rect x="209" y="33" width="1" height="11" fill="#875137"/><rect x="210" y="33" width="1" height="11" fill="#c07c4d"/><rect x="228" y="33" width="1" height="11" fill="#875137"/><rect x="229" y="33" width="1" height="11" fill="#c07c4d"/><rect x="247" y="33" width="1" height="11" fill="#875137"/><rect x="248" y="33" width="1" height="11" fill="#c07c4d"/><rect x="266" y="33" width="1" height="11" fill="#875137"/><rect x="267" y="33" width="1" height="11" fill="#c07c4d"/><rect x="285" y="33" width="1" height="11" fill="#875137"/><rect x="286" y="33" width="1" height="11" fill="#c07c4d"/><rect x="304" y="33" width="1" height="11" fill="#875137"/><rect x="305" y="33" width="1" height="11" fill="#c07c4d"/><rect x="323" y="33" width="1" height="11" fill="#875137"/><rect x="324" y="33" width="1" height="11" fill="#c07c4d"/><rect x="342" y="33" width="1" height="11" fill="#875137"/><rect x="343" y="33" width="1" height="11" fill="#c07c4d"/><rect x="361" y="33" width="1" height="11" fill="#875137"/><rect x="362" y="33" width="1" height="11" fill="#c07c4d"/><rect x="380" y="33" width="1" height="11" fill="#875137"/><rect x="381" y="33" width="1" height="11" fill="#c07c4d"/><rect x="399" y="33" width="1" height="11" fill="#875137"/><rect x="400" y="33" width="1" height="11" fill="#c07c4d"/><rect x="418" y="33" width="1" height="11" fill="#875137"/><rect x="419" y="33" width="1" height="11" fill="#c07c4d"/><rect x="437" y="33" width="1" height="11" fill="#875137"/><rect x="438" y="33" width="1" height="11" fill="#c07c4d"/><rect x="456" y="33" width="1" height="11" fill="#875137"/><rect x="457" y="33" width="1" height="11" fill="#c07c4d"/><rect x="475" y="33" width="1" height="11" fill="#875137"/><rect x="476" y="33" width="1" height="11" fill="#c07c4d"/><rect x="0" y="43" width="480" height="5" fill="#75402e"/><rect x="1" y="44" width="478" height="3" fill="#c57c46"/><rect x="1" y="44" width="478" height="1" fill="#ffd58c"/><rect x="1" y="46" width="478" height="1" fill="#9c5436"/><rect x="0" y="48" width="480" height="4" fill="#81452d" opacity="0.18"/><use href="#rmboard" x="14" y="5"/><use href="#rmclock" x="82" y="8"/><use href="#rmbooks" x="120" y="6"/><use href="#rmview" x="190" y="5"/><use href="#rmview" x="285" y="5"/><use href="#rmbooks" x="407" y="6"/><use href="#rmpot" x="382" y="25"/><rect x="196" y="49" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="231" y="49" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="195" y="51" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="230" y="51" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="194" y="53" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="229" y="53" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="193" y="55" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="228" y="55" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="192" y="57" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="227" y="57" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="191" y="59" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="226" y="59" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="190" y="61" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="225" y="61" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="189" y="63" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="224" y="63" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="188" y="65" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="223" y="65" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="187" y="67" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="222" y="67" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="186" y="69" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="221" y="69" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="185" y="71" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="220" y="71" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="184" y="73" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="219" y="73" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="183" y="75" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="218" y="75" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="182" y="77" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="217" y="77" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="181" y="79" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="216" y="79" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="180" y="81" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="215" y="81" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="179" y="83" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="214" y="83" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="178" y="85" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="213" y="85" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="177" y="87" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="212" y="87" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="176" y="89" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="211" y="89" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="175" y="91" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="210" y="91" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="174" y="93" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="209" y="93" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="173" y="95" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="208" y="95" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="172" y="97" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="207" y="97" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="171" y="99" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="206" y="99" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="170" y="101" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="205" y="101" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="169" y="103" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="204" y="103" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="168" y="105" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="203" y="105" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="167" y="107" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="202" y="107" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="166" y="109" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="201" y="109" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="165" y="111" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="200" y="111" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="164" y="113" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="199" y="113" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="163" y="115" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="198" y="115" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="162" y="117" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="197" y="117" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="161" y="119" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="196" y="119" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="160" y="121" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="195" y="121" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="159" y="123" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="194" y="123" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="158" y="125" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="193" y="125" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="157" y="127" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="192" y="127" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="156" y="129" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="191" y="129" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="155" y="131" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="190" y="131" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="154" y="133" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="189" y="133" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="153" y="135" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="188" y="135" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="152" y="137" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="187" y="137" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="151" y="139" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="186" y="139" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="150" y="141" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="185" y="141" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="149" y="143" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="184" y="143" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="148" y="145" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="183" y="145" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="147" y="147" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="182" y="147" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="146" y="149" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="181" y="149" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="145" y="151" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="180" y="151" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="144" y="153" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="179" y="153" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="143" y="155" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="178" y="155" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="142" y="157" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="177" y="157" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="141" y="159" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="176" y="159" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="140" y="161" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="175" y="161" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="139" y="163" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="174" y="163" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="138" y="165" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="173" y="165" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="137" y="167" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="172" y="167" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="136" y="169" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="171" y="169" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="135" y="171" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="170" y="171" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="134" y="173" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="169" y="173" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="133" y="175" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="168" y="175" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="132" y="177" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="167" y="177" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="131" y="179" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="166" y="179" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="130" y="181" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="165" y="181" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="129" y="183" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="164" y="183" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="128" y="185" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="163" y="185" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="127" y="187" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="162" y="187" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="126" y="189" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="161" y="189" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="125" y="191" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="160" y="191" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="124" y="193" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="159" y="193" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="291" y="49" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="326" y="49" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="290" y="51" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="325" y="51" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="289" y="53" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="324" y="53" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="288" y="55" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="323" y="55" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="287" y="57" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="322" y="57" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="286" y="59" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="321" y="59" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="285" y="61" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="320" y="61" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="284" y="63" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="319" y="63" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="283" y="65" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="318" y="65" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="282" y="67" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="317" y="67" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="281" y="69" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="316" y="69" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="280" y="71" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="315" y="71" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="279" y="73" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="314" y="73" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="278" y="75" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="313" y="75" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="277" y="77" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="312" y="77" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="276" y="79" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="311" y="79" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="275" y="81" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="310" y="81" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="274" y="83" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="309" y="83" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="273" y="85" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="308" y="85" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="272" y="87" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="307" y="87" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="271" y="89" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="306" y="89" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="270" y="91" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="305" y="91" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="269" y="93" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="304" y="93" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="268" y="95" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="303" y="95" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="267" y="97" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="302" y="97" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="266" y="99" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="301" y="99" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="265" y="101" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="300" y="101" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="264" y="103" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="299" y="103" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="263" y="105" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="298" y="105" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="262" y="107" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="297" y="107" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="261" y="109" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="296" y="109" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="260" y="111" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="295" y="111" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="259" y="113" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="294" y="113" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="258" y="115" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="293" y="115" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="257" y="117" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="292" y="117" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="256" y="119" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="291" y="119" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="255" y="121" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="290" y="121" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="254" y="123" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="289" y="123" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="253" y="125" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="288" y="125" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="252" y="127" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="287" y="127" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="251" y="129" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="286" y="129" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="250" y="131" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="285" y="131" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="249" y="133" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="284" y="133" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="248" y="135" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="283" y="135" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="247" y="137" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="282" y="137" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="246" y="139" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="281" y="139" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="245" y="141" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="280" y="141" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="244" y="143" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="279" y="143" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="243" y="145" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="278" y="145" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="242" y="147" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="277" y="147" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="241" y="149" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="276" y="149" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="240" y="151" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="275" y="151" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="239" y="153" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="274" y="153" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="238" y="155" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="273" y="155" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="237" y="157" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="272" y="157" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="236" y="159" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="271" y="159" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="235" y="161" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="270" y="161" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="234" y="163" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="269" y="163" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="233" y="165" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="268" y="165" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="232" y="167" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="267" y="167" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="231" y="169" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="266" y="169" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="230" y="171" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="265" y="171" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="229" y="173" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="264" y="173" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="228" y="175" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="263" y="175" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="227" y="177" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="262" y="177" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="226" y="179" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="261" y="179" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="225" y="181" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="260" y="181" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="224" y="183" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="259" y="183" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="223" y="185" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="258" y="185" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="222" y="187" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="257" y="187" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="221" y="189" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="256" y="189" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="220" y="191" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="255" y="191" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="219" y="193" width="31" height="2" fill="#fff5ad" opacity="0.16"/><rect x="254" y="193" width="31" height="2" fill="#fff5ad" opacity="0.12"/><rect x="10" y="57" width="110" height="67" fill="#6a3328" opacity="0.18"/><rect x="9" y="56" width="110" height="67" fill="#5d3027" opacity="0.2"/><rect x="8" y="54" width="110" height="67" fill="#7b3e32"/><rect x="9" y="55" width="108" height="65" fill="#b45c48"/><rect x="9" y="55" width="108" height="1" fill="#f3ae6f"/><rect x="11" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="24" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="37" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="50" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="63" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="76" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="89" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="102" y="57" width="6" height="61" fill="#fff1b6" opacity="0.055"/><rect x="11" y="57" width="104" height="4" fill="url(#rmrug)"/><rect x="11" y="114" width="104" height="4" fill="url(#rmrug)"/><rect x="11" y="60" width="1" height="55" fill="#f3ae6f"/><rect x="114" y="60" width="1" height="55" fill="#f3ae6f"/><rect x="14" y="62" width="98" height="1" fill="#f3ae6f" opacity="0.66"/><rect x="14" y="112" width="98" height="1" fill="#f3ae6f" opacity="0.66"/><rect x="120" y="48" width="5" height="77" fill="#623729" opacity="0.28"/><rect x="118" y="47" width="5" height="76" fill="#704534"/><rect x="119" y="48" width="3" height="74" fill="#94664b"/><rect x="119" y="48" width="3" height="1" fill="#dfbd81"/><rect x="118" y="48" width="1" height="73" fill="#f7d495"/><rect x="2" y="121" width="43" height="4" fill="#724735"/><rect x="3" y="122" width="41" height="2" fill="#99715b"/><rect x="3" y="122" width="41" height="1" fill="#f5d18e"/><rect x="80" y="121" width="43" height="4" fill="#724735"/><rect x="81" y="122" width="41" height="2" fill="#99715b"/><rect x="81" y="122" width="41" height="1" fill="#f5d18e"/><use href="#rmpot" x="8" y="57"/><use href="#rmpot" x="106" y="95"/><rect x="28" y="85" width="79" height="20" fill="#6a3328" opacity="0.18"/><rect x="27" y="84" width="79" height="20" fill="#5d3027" opacity="0.2"/><rect x="29" y="88" width="74" height="15" fill="#77412f" opacity="0.26"/><rect x="27" y="84" width="77" height="16" fill="#683728"/><rect x="28" y="86" width="75" height="13" fill="#733c2a"/><rect x="29" y="87" width="73" height="11" fill="#9f5733"/><rect x="29" y="87" width="73" height="1" fill="#e69954"/><rect x="29" y="97" width="73" height="1" fill="#82402a"/><rect x="29" y="90" width="19" height="8" fill="#85432d"/><rect x="30" y="91" width="17" height="6" fill="#b26538"/><rect x="30" y="91" width="17" height="1" fill="#d68040"/><rect x="30" y="96" width="17" height="1" fill="#975332"/><rect x="36" y="92" width="6" height="2" fill="#75412b"/><rect x="36" y="92" width="6" height="1" fill="#ffd77a"/><rect x="83" y="90" width="19" height="8" fill="#85432d"/><rect x="84" y="91" width="17" height="6" fill="#b26538"/><rect x="84" y="91" width="17" height="1" fill="#d68040"/><rect x="84" y="96" width="17" height="1" fill="#975332"/><rect x="90" y="92" width="6" height="2" fill="#75412b"/><rect x="90" y="92" width="6" height="1" fill="#ffd77a"/><rect x="26" y="76" width="79" height="15" fill="#75402e"/><rect x="27" y="77" width="77" height="13" fill="#c57c46"/><rect x="27" y="77" width="77" height="1" fill="#ffd58c"/><rect x="27" y="89" width="77" height="1" fill="#9c5436"/><rect x="27" y="77" width="77" height="10" fill="#e6a05c"/><rect x="27" y="77" width="77" height="1" fill="#ffcf81"/><rect x="27" y="87" width="77" height="1" fill="#f9bd70"/><rect x="56" y="83" width="5" height="1" fill="#a95a32" opacity="0.26"/><rect x="85" y="80" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="39" y="83" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="90" y="81" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="61" y="78" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="49" y="84" width="5" height="1" fill="#a95a32" opacity="0.26"/><rect x="65" y="79" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="49" y="83" width="4" height="1" fill="#a95a32" opacity="0.26"/><rect x="73" y="83" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="38" y="78" width="19" height="2" fill="#70432d" opacity="0.5"/><rect x="44" y="72" width="5" height="7" fill="#3a3540"/><rect x="40" y="77" width="13" height="2" fill="#333440"/><rect x="32" y="59" width="30" height="18" fill="#372936"/><rect x="33" y="60" width="28" height="16" fill="#28394c"/><rect x="33" y="60" width="28" height="1" fill="#544354"/><rect x="33" y="75" width="28" height="1" fill="#141e2e"/><rect x="34" y="61" width="26" height="13" fill="#263349"/><rect x="36" y="62" width="6" height="1" fill="#81ccdb"/><rect x="39" y="64" width="6" height="1" fill="#f7c066"/><rect x="39" y="66" width="7" height="1" fill="#6fbed4"/><rect x="36" y="68" width="10" height="1" fill="#a4d6ab"/><rect x="39" y="70" width="7" height="1" fill="#c3abda"/><rect x="57" y="75" width="2" height="1" fill="#9ddc86"/><rect x="43" y="81" width="23" height="6" fill="#95644d"/><rect x="44" y="82" width="21" height="4" fill="#ebd6b5"/><rect x="44" y="82" width="21" height="1" fill="#fff5dc"/><rect x="45" y="82" width="2" height="1" fill="#977f73"/><rect x="48" y="82" width="2" height="1" fill="#977f73"/><rect x="51" y="82" width="2" height="1" fill="#977f73"/><rect x="54" y="82" width="2" height="1" fill="#977f73"/><rect x="57" y="82" width="2" height="1" fill="#977f73"/><rect x="60" y="82" width="2" height="1" fill="#977f73"/><rect x="63" y="82" width="2" height="1" fill="#977f73"/><rect x="45" y="84" width="2" height="1" fill="#977f73"/><rect x="48" y="84" width="2" height="1" fill="#977f73"/><rect x="51" y="84" width="2" height="1" fill="#977f73"/><rect x="54" y="84" width="2" height="1" fill="#977f73"/><rect x="57" y="84" width="2" height="1" fill="#977f73"/><rect x="60" y="84" width="2" height="1" fill="#977f73"/><rect x="63" y="84" width="2" height="1" fill="#977f73"/><rect x="67" y="82" width="5" height="4" fill="#aa704c"/><rect x="68" y="83" width="3" height="2" fill="#f5e8ca"/><rect x="68" y="83" width="3" height="1" fill="#fff5d3"/><rect x="65" y="61" width="16" height="16" fill="#362e38"/><rect x="66" y="62" width="14" height="14" fill="#344255"/><rect x="66" y="62" width="14" height="1" fill="#6c5a54"/><rect x="67" y="64" width="12" height="2" fill="#6495a3"/><rect x="67" y="67" width="6" height="1" fill="#779591"/><rect x="67" y="69" width="6" height="1" fill="#eab877"/><rect x="67" y="71" width="11" height="1" fill="#779591"/><rect x="67" y="73" width="8" height="1" fill="#eab877"/><rect x="93" y="68" width="2" height="12" fill="#594238"/><rect x="89" y="79" width="10" height="2" fill="#6c4433"/><rect x="90" y="65" width="8" height="4" fill="#e69536"/><rect x="88" y="68" width="12" height="4" fill="#ffc344"/><rect x="88" y="71" width="12" height="2" fill="#fff19c"/><rect x="91" y="73" width="6" height="1" fill="#fff9c0"/><rect x="88" y="76" width="13" height="3" fill="#fff5ad" opacity="0.56"/><use href="#rmmug" x="82" y="80"/><rect x="148" y="85" width="79" height="20" fill="#6a3328" opacity="0.18"/><rect x="147" y="84" width="79" height="20" fill="#5d3027" opacity="0.2"/><rect x="149" y="88" width="74" height="15" fill="#77412f" opacity="0.26"/><rect x="147" y="84" width="77" height="16" fill="#683728"/><rect x="148" y="86" width="75" height="13" fill="#733c2a"/><rect x="149" y="87" width="73" height="11" fill="#9f5733"/><rect x="149" y="87" width="73" height="1" fill="#e69954"/><rect x="149" y="97" width="73" height="1" fill="#82402a"/><rect x="149" y="90" width="19" height="8" fill="#85432d"/><rect x="150" y="91" width="17" height="6" fill="#b26538"/><rect x="150" y="91" width="17" height="1" fill="#d68040"/><rect x="150" y="96" width="17" height="1" fill="#975332"/><rect x="156" y="92" width="6" height="2" fill="#75412b"/><rect x="156" y="92" width="6" height="1" fill="#ffd77a"/><rect x="203" y="90" width="19" height="8" fill="#85432d"/><rect x="204" y="91" width="17" height="6" fill="#b26538"/><rect x="204" y="91" width="17" height="1" fill="#d68040"/><rect x="204" y="96" width="17" height="1" fill="#975332"/><rect x="210" y="92" width="6" height="2" fill="#75412b"/><rect x="210" y="92" width="6" height="1" fill="#ffd77a"/><rect x="146" y="76" width="79" height="15" fill="#75402e"/><rect x="147" y="77" width="77" height="13" fill="#c57c46"/><rect x="147" y="77" width="77" height="1" fill="#ffd58c"/><rect x="147" y="89" width="77" height="1" fill="#9c5436"/><rect x="147" y="77" width="77" height="10" fill="#e6a05c"/><rect x="147" y="77" width="77" height="1" fill="#ffcf81"/><rect x="147" y="87" width="77" height="1" fill="#f9bd70"/><rect x="151" y="78" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="192" y="80" width="5" height="1" fill="#a95a32" opacity="0.26"/><rect x="202" y="82" width="4" height="1" fill="#a95a32" opacity="0.26"/><rect x="179" y="83" width="4" height="1" fill="#a95a32" opacity="0.26"/><rect x="198" y="85" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="202" y="85" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="196" y="79" width="6" height="1" fill="#a95a32" opacity="0.26"/><rect x="177" y="84" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="210" y="81" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="158" y="78" width="19" height="2" fill="#70432d" opacity="0.5"/><rect x="164" y="72" width="5" height="7" fill="#3a3540"/><rect x="160" y="77" width="13" height="2" fill="#333440"/><rect x="152" y="59" width="30" height="18" fill="#372936"/><rect x="153" y="60" width="28" height="16" fill="#28394c"/><rect x="153" y="60" width="28" height="1" fill="#544354"/><rect x="153" y="75" width="28" height="1" fill="#141e2e"/><rect x="154" y="61" width="26" height="13" fill="#263349"/><rect x="155" y="62" width="24" height="11" fill="#50617b"/><rect x="155" y="69" width="24" height="4" fill="#63978f"/><rect x="159" y="64" width="5" height="4" fill="#ffcf87"/><rect x="166" y="68" width="8" height="4" fill="#405b70"/><rect x="171" y="66" width="5" height="6" fill="#405b70"/><rect x="177" y="75" width="2" height="1" fill="#9ddc86"/><rect x="163" y="81" width="23" height="6" fill="#95644d"/><rect x="164" y="82" width="21" height="4" fill="#ebd6b5"/><rect x="164" y="82" width="21" height="1" fill="#fff5dc"/><rect x="165" y="82" width="2" height="1" fill="#977f73"/><rect x="168" y="82" width="2" height="1" fill="#977f73"/><rect x="171" y="82" width="2" height="1" fill="#977f73"/><rect x="174" y="82" width="2" height="1" fill="#977f73"/><rect x="177" y="82" width="2" height="1" fill="#977f73"/><rect x="180" y="82" width="2" height="1" fill="#977f73"/><rect x="183" y="82" width="2" height="1" fill="#977f73"/><rect x="165" y="84" width="2" height="1" fill="#977f73"/><rect x="168" y="84" width="2" height="1" fill="#977f73"/><rect x="171" y="84" width="2" height="1" fill="#977f73"/><rect x="174" y="84" width="2" height="1" fill="#977f73"/><rect x="177" y="84" width="2" height="1" fill="#977f73"/><rect x="180" y="84" width="2" height="1" fill="#977f73"/><rect x="183" y="84" width="2" height="1" fill="#977f73"/><rect x="187" y="82" width="5" height="4" fill="#aa704c"/><rect x="188" y="83" width="3" height="2" fill="#f5e8ca"/><rect x="188" y="83" width="3" height="1" fill="#fff5d3"/><use href="#rmpaper" x="211" y="77"/><rect x="211" y="80" width="6" height="1" fill="#c55943"/><use href="#rmmug" x="202" y="80"/><rect x="188" y="71" width="7" height="8" fill="#42868a"/><rect x="189" y="65" width="1" height="7" fill="#db5f42"/><rect x="191" y="66" width="2" height="6" fill="#f4c76b"/><rect x="194" y="64" width="1" height="8" fill="#295776"/><rect x="250" y="85" width="79" height="20" fill="#6a3328" opacity="0.18"/><rect x="249" y="84" width="79" height="20" fill="#5d3027" opacity="0.2"/><rect x="251" y="88" width="74" height="15" fill="#77412f" opacity="0.26"/><rect x="249" y="84" width="77" height="16" fill="#683728"/><rect x="250" y="86" width="75" height="13" fill="#733c2a"/><rect x="251" y="87" width="73" height="11" fill="#9f5733"/><rect x="251" y="87" width="73" height="1" fill="#e69954"/><rect x="251" y="97" width="73" height="1" fill="#82402a"/><rect x="251" y="90" width="19" height="8" fill="#85432d"/><rect x="252" y="91" width="17" height="6" fill="#b26538"/><rect x="252" y="91" width="17" height="1" fill="#d68040"/><rect x="252" y="96" width="17" height="1" fill="#975332"/><rect x="258" y="92" width="6" height="2" fill="#75412b"/><rect x="258" y="92" width="6" height="1" fill="#ffd77a"/><rect x="305" y="90" width="19" height="8" fill="#85432d"/><rect x="306" y="91" width="17" height="6" fill="#b26538"/><rect x="306" y="91" width="17" height="1" fill="#d68040"/><rect x="306" y="96" width="17" height="1" fill="#975332"/><rect x="312" y="92" width="6" height="2" fill="#75412b"/><rect x="312" y="92" width="6" height="1" fill="#ffd77a"/><rect x="248" y="76" width="79" height="15" fill="#75402e"/><rect x="249" y="77" width="77" height="13" fill="#c57c46"/><rect x="249" y="77" width="77" height="1" fill="#ffd58c"/><rect x="249" y="89" width="77" height="1" fill="#9c5436"/><rect x="249" y="77" width="77" height="10" fill="#e6a05c"/><rect x="249" y="77" width="77" height="1" fill="#ffcf81"/><rect x="249" y="87" width="77" height="1" fill="#f9bd70"/><rect x="277" y="79" width="4" height="1" fill="#a95a32" opacity="0.26"/><rect x="311" y="81" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="270" y="84" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="296" y="85" width="4" height="1" fill="#a95a32" opacity="0.26"/><rect x="290" y="85" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="272" y="79" width="6" height="1" fill="#a95a32" opacity="0.26"/><rect x="273" y="79" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="272" y="85" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="291" y="81" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="260" y="78" width="19" height="2" fill="#70432d" opacity="0.5"/><rect x="266" y="72" width="5" height="7" fill="#3a3540"/><rect x="262" y="77" width="13" height="2" fill="#333440"/><rect x="254" y="59" width="30" height="18" fill="#372936"/><rect x="255" y="60" width="28" height="16" fill="#28394c"/><rect x="255" y="60" width="28" height="1" fill="#544354"/><rect x="255" y="75" width="28" height="1" fill="#141e2e"/><rect x="256" y="61" width="26" height="13" fill="#263349"/><rect x="258" y="62" width="10" height="1" fill="#6fbed4"/><rect x="261" y="64" width="10" height="1" fill="#a4d6ab"/><rect x="261" y="66" width="12" height="1" fill="#c3abda"/><rect x="258" y="68" width="6" height="1" fill="#81ccdb"/><rect x="261" y="70" width="9" height="1" fill="#f7c066"/><rect x="279" y="75" width="2" height="1" fill="#9ddc86"/><rect x="265" y="81" width="23" height="6" fill="#95644d"/><rect x="266" y="82" width="21" height="4" fill="#ebd6b5"/><rect x="266" y="82" width="21" height="1" fill="#fff5dc"/><rect x="267" y="82" width="2" height="1" fill="#977f73"/><rect x="270" y="82" width="2" height="1" fill="#977f73"/><rect x="273" y="82" width="2" height="1" fill="#977f73"/><rect x="276" y="82" width="2" height="1" fill="#977f73"/><rect x="279" y="82" width="2" height="1" fill="#977f73"/><rect x="282" y="82" width="2" height="1" fill="#977f73"/><rect x="285" y="82" width="2" height="1" fill="#977f73"/><rect x="267" y="84" width="2" height="1" fill="#977f73"/><rect x="270" y="84" width="2" height="1" fill="#977f73"/><rect x="273" y="84" width="2" height="1" fill="#977f73"/><rect x="276" y="84" width="2" height="1" fill="#977f73"/><rect x="279" y="84" width="2" height="1" fill="#977f73"/><rect x="282" y="84" width="2" height="1" fill="#977f73"/><rect x="285" y="84" width="2" height="1" fill="#977f73"/><rect x="289" y="82" width="5" height="4" fill="#aa704c"/><rect x="290" y="83" width="3" height="2" fill="#f5e8ca"/><rect x="290" y="83" width="3" height="1" fill="#fff5d3"/><rect x="287" y="61" width="16" height="16" fill="#362e38"/><rect x="288" y="62" width="14" height="14" fill="#344255"/><rect x="288" y="62" width="14" height="1" fill="#6c5a54"/><rect x="289" y="64" width="12" height="2" fill="#6495a3"/><rect x="289" y="67" width="9" height="1" fill="#779591"/><rect x="289" y="69" width="7" height="1" fill="#eab877"/><rect x="289" y="71" width="4" height="1" fill="#779591"/><rect x="289" y="73" width="6" height="1" fill="#eab877"/><use href="#rmpaper" x="313" y="77"/><rect x="313" y="80" width="6" height="1" fill="#c55943"/><use href="#rmmug" x="304" y="80"/><rect x="148" y="184" width="79" height="20" fill="#6a3328" opacity="0.18"/><rect x="147" y="183" width="79" height="20" fill="#5d3027" opacity="0.2"/><rect x="149" y="187" width="74" height="15" fill="#77412f" opacity="0.26"/><rect x="147" y="183" width="77" height="16" fill="#683728"/><rect x="148" y="185" width="75" height="13" fill="#733c2a"/><rect x="149" y="186" width="73" height="11" fill="#9f5733"/><rect x="149" y="186" width="73" height="1" fill="#e69954"/><rect x="149" y="196" width="73" height="1" fill="#82402a"/><rect x="149" y="189" width="19" height="8" fill="#85432d"/><rect x="150" y="190" width="17" height="6" fill="#b26538"/><rect x="150" y="190" width="17" height="1" fill="#d68040"/><rect x="150" y="195" width="17" height="1" fill="#975332"/><rect x="156" y="191" width="6" height="2" fill="#75412b"/><rect x="156" y="191" width="6" height="1" fill="#ffd77a"/><rect x="203" y="189" width="19" height="8" fill="#85432d"/><rect x="204" y="190" width="17" height="6" fill="#b26538"/><rect x="204" y="190" width="17" height="1" fill="#d68040"/><rect x="204" y="195" width="17" height="1" fill="#975332"/><rect x="210" y="191" width="6" height="2" fill="#75412b"/><rect x="210" y="191" width="6" height="1" fill="#ffd77a"/><rect x="146" y="175" width="79" height="15" fill="#75402e"/><rect x="147" y="176" width="77" height="13" fill="#c57c46"/><rect x="147" y="176" width="77" height="1" fill="#ffd58c"/><rect x="147" y="188" width="77" height="1" fill="#9c5436"/><rect x="147" y="176" width="77" height="10" fill="#e6a05c"/><rect x="147" y="176" width="77" height="1" fill="#ffcf81"/><rect x="147" y="186" width="77" height="1" fill="#f9bd70"/><rect x="149" y="180" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="211" y="179" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="169" y="181" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="163" y="184" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="197" y="183" width="6" height="1" fill="#a95a32" opacity="0.26"/><rect x="162" y="178" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="150" y="181" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="165" y="181" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="201" y="177" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="158" y="177" width="19" height="2" fill="#70432d" opacity="0.5"/><rect x="164" y="171" width="5" height="7" fill="#3a3540"/><rect x="160" y="176" width="13" height="2" fill="#333440"/><rect x="152" y="158" width="30" height="18" fill="#372936"/><rect x="153" y="159" width="28" height="16" fill="#28394c"/><rect x="153" y="159" width="28" height="1" fill="#544354"/><rect x="153" y="174" width="28" height="1" fill="#141e2e"/><rect x="154" y="160" width="26" height="13" fill="#263349"/><rect x="156" y="161" width="7" height="1" fill="#a4d6ab"/><rect x="159" y="163" width="8" height="1" fill="#c3abda"/><rect x="159" y="165" width="5" height="1" fill="#81ccdb"/><rect x="156" y="167" width="13" height="1" fill="#f7c066"/><rect x="159" y="169" width="7" height="1" fill="#6fbed4"/><rect x="177" y="174" width="2" height="1" fill="#9ddc86"/><rect x="163" y="180" width="23" height="6" fill="#95644d"/><rect x="164" y="181" width="21" height="4" fill="#ebd6b5"/><rect x="164" y="181" width="21" height="1" fill="#fff5dc"/><rect x="165" y="181" width="2" height="1" fill="#977f73"/><rect x="168" y="181" width="2" height="1" fill="#977f73"/><rect x="171" y="181" width="2" height="1" fill="#977f73"/><rect x="174" y="181" width="2" height="1" fill="#977f73"/><rect x="177" y="181" width="2" height="1" fill="#977f73"/><rect x="180" y="181" width="2" height="1" fill="#977f73"/><rect x="183" y="181" width="2" height="1" fill="#977f73"/><rect x="165" y="183" width="2" height="1" fill="#977f73"/><rect x="168" y="183" width="2" height="1" fill="#977f73"/><rect x="171" y="183" width="2" height="1" fill="#977f73"/><rect x="174" y="183" width="2" height="1" fill="#977f73"/><rect x="177" y="183" width="2" height="1" fill="#977f73"/><rect x="180" y="183" width="2" height="1" fill="#977f73"/><rect x="183" y="183" width="2" height="1" fill="#977f73"/><rect x="187" y="181" width="5" height="4" fill="#aa704c"/><rect x="188" y="182" width="3" height="2" fill="#f5e8ca"/><rect x="188" y="182" width="3" height="1" fill="#fff5d3"/><rect x="213" y="167" width="2" height="12" fill="#594238"/><rect x="209" y="178" width="10" height="2" fill="#6c4433"/><rect x="210" y="164" width="8" height="4" fill="#e69536"/><rect x="208" y="167" width="12" height="4" fill="#ffc344"/><rect x="208" y="170" width="12" height="2" fill="#fff19c"/><rect x="211" y="172" width="6" height="1" fill="#fff9c0"/><rect x="208" y="175" width="13" height="3" fill="#fff5ad" opacity="0.56"/><rect x="188" y="170" width="7" height="8" fill="#42868a"/><rect x="189" y="164" width="1" height="7" fill="#db5f42"/><rect x="191" y="165" width="2" height="6" fill="#f4c76b"/><rect x="194" y="163" width="1" height="8" fill="#295776"/><rect x="250" y="184" width="79" height="20" fill="#6a3328" opacity="0.18"/><rect x="249" y="183" width="79" height="20" fill="#5d3027" opacity="0.2"/><rect x="251" y="187" width="74" height="15" fill="#77412f" opacity="0.26"/><rect x="249" y="183" width="77" height="16" fill="#683728"/><rect x="250" y="185" width="75" height="13" fill="#733c2a"/><rect x="251" y="186" width="73" height="11" fill="#9f5733"/><rect x="251" y="186" width="73" height="1" fill="#e69954"/><rect x="251" y="196" width="73" height="1" fill="#82402a"/><rect x="251" y="189" width="19" height="8" fill="#85432d"/><rect x="252" y="190" width="17" height="6" fill="#b26538"/><rect x="252" y="190" width="17" height="1" fill="#d68040"/><rect x="252" y="195" width="17" height="1" fill="#975332"/><rect x="258" y="191" width="6" height="2" fill="#75412b"/><rect x="258" y="191" width="6" height="1" fill="#ffd77a"/><rect x="305" y="189" width="19" height="8" fill="#85432d"/><rect x="306" y="190" width="17" height="6" fill="#b26538"/><rect x="306" y="190" width="17" height="1" fill="#d68040"/><rect x="306" y="195" width="17" height="1" fill="#975332"/><rect x="312" y="191" width="6" height="2" fill="#75412b"/><rect x="312" y="191" width="6" height="1" fill="#ffd77a"/><rect x="248" y="175" width="79" height="15" fill="#75402e"/><rect x="249" y="176" width="77" height="13" fill="#c57c46"/><rect x="249" y="176" width="77" height="1" fill="#ffd58c"/><rect x="249" y="188" width="77" height="1" fill="#9c5436"/><rect x="249" y="176" width="77" height="10" fill="#e6a05c"/><rect x="249" y="176" width="77" height="1" fill="#ffcf81"/><rect x="249" y="186" width="77" height="1" fill="#f9bd70"/><rect x="289" y="180" width="10" height="1" fill="#a95a32" opacity="0.26"/><rect x="254" y="181" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="285" y="182" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="287" y="178" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="272" y="180" width="8" height="1" fill="#a95a32" opacity="0.26"/><rect x="291" y="179" width="9" height="1" fill="#a95a32" opacity="0.26"/><rect x="281" y="183" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="313" y="177" width="11" height="1" fill="#a95a32" opacity="0.26"/><rect x="309" y="180" width="7" height="1" fill="#a95a32" opacity="0.26"/><rect x="260" y="177" width="19" height="2" fill="#70432d" opacity="0.5"/><rect x="266" y="171" width="5" height="7" fill="#3a3540"/><rect x="262" y="176" width="13" height="2" fill="#333440"/><rect x="254" y="158" width="30" height="18" fill="#372936"/><rect x="255" y="159" width="28" height="16" fill="#28394c"/><rect x="255" y="159" width="28" height="1" fill="#544354"/><rect x="255" y="174" width="28" height="1" fill="#141e2e"/><rect x="256" y="160" width="26" height="13" fill="#263349"/><rect x="258" y="161" width="8" height="1" fill="#c3abda"/><rect x="261" y="163" width="4" height="1" fill="#81ccdb"/><rect x="261" y="165" width="7" height="1" fill="#f7c066"/><rect x="258" y="167" width="7" height="1" fill="#6fbed4"/><rect x="261" y="169" width="10" height="1" fill="#a4d6ab"/><rect x="279" y="174" width="2" height="1" fill="#9ddc86"/><rect x="265" y="180" width="23" height="6" fill="#95644d"/><rect x="266" y="181" width="21" height="4" fill="#ebd6b5"/><rect x="266" y="181" width="21" height="1" fill="#fff5dc"/><rect x="267" y="181" width="2" height="1" fill="#977f73"/><rect x="270" y="181" width="2" height="1" fill="#977f73"/><rect x="273" y="181" width="2" height="1" fill="#977f73"/><rect x="276" y="181" width="2" height="1" fill="#977f73"/><rect x="279" y="181" width="2" height="1" fill="#977f73"/><rect x="282" y="181" width="2" height="1" fill="#977f73"/><rect x="285" y="181" width="2" height="1" fill="#977f73"/><rect x="267" y="183" width="2" height="1" fill="#977f73"/><rect x="270" y="183" width="2" height="1" fill="#977f73"/><rect x="273" y="183" width="2" height="1" fill="#977f73"/><rect x="276" y="183" width="2" height="1" fill="#977f73"/><rect x="279" y="183" width="2" height="1" fill="#977f73"/><rect x="282" y="183" width="2" height="1" fill="#977f73"/><rect x="285" y="183" width="2" height="1" fill="#977f73"/><rect x="289" y="181" width="5" height="4" fill="#aa704c"/><rect x="290" y="182" width="3" height="2" fill="#f5e8ca"/><rect x="290" y="182" width="3" height="1" fill="#fff5d3"/><rect x="287" y="160" width="16" height="16" fill="#362e38"/><rect x="288" y="161" width="14" height="14" fill="#344255"/><rect x="288" y="161" width="14" height="1" fill="#6c5a54"/><rect x="289" y="163" width="12" height="2" fill="#6495a3"/><rect x="289" y="166" width="7" height="1" fill="#779591"/><rect x="289" y="168" width="8" height="1" fill="#eab877"/><rect x="289" y="170" width="7" height="1" fill="#779591"/><rect x="289" y="172" width="11" height="1" fill="#eab877"/><use href="#rmpaper" x="313" y="176"/><rect x="313" y="179" width="6" height="1" fill="#c55943"/><use href="#rmmug" x="304" y="179"/><use href="#rmpot" x="127" y="153"/><use href="#rmpot" x="322" y="153"/><use href="#rmpot" x="231" y="30"/><rect x="358" y="68" width="106" height="27" fill="#6a3328" opacity="0.18"/><rect x="357" y="67" width="106" height="27" fill="#5d3027" opacity="0.2"/><rect x="356" y="68" width="106" height="24" fill="#6d3929"/><rect x="357" y="69" width="104" height="22" fill="#9a5033"/><rect x="357" y="69" width="104" height="1" fill="#ffcf77"/><rect x="357" y="90" width="104" height="1" fill="#80462f"/><rect x="359" y="73" width="19" height="16" fill="#793e2f"/><rect x="360" y="74" width="17" height="14" fill="#b2693e"/><rect x="360" y="74" width="17" height="1" fill="#dd995b"/><rect x="360" y="87" width="17" height="1" fill="#995032"/><rect x="362" y="77" width="2" height="3" fill="#ffc665"/><rect x="379" y="73" width="19" height="16" fill="#793e2f"/><rect x="380" y="74" width="17" height="14" fill="#b2693e"/><rect x="380" y="74" width="17" height="1" fill="#dd995b"/><rect x="380" y="87" width="17" height="1" fill="#995032"/><rect x="382" y="77" width="2" height="3" fill="#ffc665"/><rect x="399" y="73" width="19" height="16" fill="#793e2f"/><rect x="400" y="74" width="17" height="14" fill="#b2693e"/><rect x="400" y="74" width="17" height="1" fill="#dd995b"/><rect x="400" y="87" width="17" height="1" fill="#995032"/><rect x="402" y="77" width="2" height="3" fill="#ffc665"/><rect x="419" y="73" width="19" height="16" fill="#793e2f"/><rect x="420" y="74" width="17" height="14" fill="#b2693e"/><rect x="420" y="74" width="17" height="1" fill="#dd995b"/><rect x="420" y="87" width="17" height="1" fill="#995032"/><rect x="422" y="77" width="2" height="3" fill="#ffc665"/><rect x="439" y="73" width="19" height="16" fill="#793e2f"/><rect x="440" y="74" width="17" height="14" fill="#b2693e"/><rect x="440" y="74" width="17" height="1" fill="#dd995b"/><rect x="440" y="87" width="17" height="1" fill="#995032"/><rect x="442" y="77" width="2" height="3" fill="#ffc665"/><rect x="354" y="61" width="110" height="13" fill="#75402e"/><rect x="355" y="62" width="108" height="11" fill="#c57c46"/><rect x="355" y="62" width="108" height="1" fill="#ffd58c"/><rect x="355" y="72" width="108" height="1" fill="#9c5436"/><rect x="355" y="62" width="108" height="8" fill="#f5bf78"/><rect x="362" y="48" width="26" height="21" fill="#583833"/><rect x="363" y="49" width="24" height="19" fill="#39333a"/><rect x="363" y="49" width="24" height="1" fill="#68635d"/><rect x="363" y="67" width="24" height="1" fill="#201f28"/><rect x="364" y="51" width="22" height="5" fill="#635758"/><rect x="365" y="52" width="9" height="3" fill="#8dceb1"/><rect x="379" y="52" width="2" height="2" fill="#f7b44e"/><rect x="383" y="52" width="2" height="2" fill="#dc6749"/><rect x="366" y="57" width="18" height="9" fill="#212332"/><rect x="373" y="56" width="4" height="4" fill="#b8956d"/><rect x="366" y="67" width="18" height="1" fill="#c6865b"/><use href="#rmmug" x="372" y="61"/><use href="#rmmug" x="392" y="64"/><use href="#rmmug" x="400" y="63"/><rect x="414" y="57" width="7" height="10" fill="#92513b"/><rect x="415" y="57" width="5" height="8" fill="#d28144"/><rect x="414" y="56" width="7" height="2" fill="#6e4639"/><rect x="415" y="60" width="5" height="3" fill="#ffe2a0"/><rect x="422" y="57" width="7" height="10" fill="#92513b"/><rect x="423" y="57" width="5" height="8" fill="#bd965c"/><rect x="422" y="56" width="7" height="2" fill="#6e4639"/><rect x="423" y="60" width="5" height="3" fill="#ffe2a0"/><rect x="430" y="57" width="7" height="10" fill="#92513b"/><rect x="431" y="57" width="5" height="8" fill="#bd965c"/><rect x="430" y="56" width="7" height="2" fill="#6e4639"/><rect x="431" y="60" width="5" height="3" fill="#ffe2a0"/><use href="#rmpot" x="440" y="42"/><use href="#rmpot" x="455" y="96"/><rect x="19" y="152" width="48" height="28" fill="#6a3328" opacity="0.18"/><rect x="18" y="151" width="48" height="28" fill="#5d3027" opacity="0.2"/><rect x="20" y="168" width="3" height="12" fill="#6a5551"/><rect x="18" y="179" width="7" height="2" fill="#4b4243"/><rect x="59" y="168" width="3" height="12" fill="#6a5551"/><rect x="57" y="179" width="7" height="2" fill="#4b4243"/><rect x="14" y="144" width="54" height="30" fill="#71534a"/><rect x="15" y="145" width="52" height="28" fill="#f7efcf"/><rect x="15" y="145" width="52" height="1" fill="#fffbe5"/><rect x="15" y="172" width="52" height="1" fill="#b8af96"/><rect x="18" y="148" width="27" height="2" fill="#c36a50"/><rect x="18" y="153" width="12" height="2" fill="#b79f83"/><rect x="18" y="157" width="15" height="2" fill="#63989b"/><rect x="18" y="161" width="18" height="2" fill="#b79f83"/><rect x="18" y="165" width="21" height="2" fill="#63989b"/><rect x="47" y="165" width="3" height="3" fill="#488681"/><rect x="51" y="162" width="3" height="6" fill="#d46b44"/><rect x="55" y="159" width="3" height="9" fill="#488681"/><rect x="59" y="156" width="3" height="12" fill="#d46b44"/><rect x="47" y="169" width="16" height="1" fill="#75624f"/><rect x="26" y="171" width="7" height="1" fill="#c54f3b"/><use href="#rmpot" x="90" y="154"/><rect x="13" y="189" width="110" height="70" fill="#6a3328" opacity="0.18"/><rect x="12" y="188" width="110" height="70" fill="#5d3027" opacity="0.2"/><rect x="11" y="186" width="110" height="70" fill="#3d5353"/><rect x="12" y="187" width="108" height="68" fill="#417b79"/><rect x="12" y="187" width="108" height="1" fill="#92b9a0"/><rect x="14" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="27" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="40" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="53" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="66" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="79" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="92" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="105" y="189" width="6" height="64" fill="#fff1b6" opacity="0.055"/><rect x="14" y="189" width="104" height="4" fill="url(#rmrug)"/><rect x="14" y="249" width="104" height="4" fill="url(#rmrug)"/><rect x="14" y="192" width="1" height="58" fill="#92b9a0"/><rect x="117" y="192" width="1" height="58" fill="#92b9a0"/><rect x="17" y="194" width="98" height="1" fill="#92b9a0" opacity="0.66"/><rect x="17" y="247" width="98" height="1" fill="#92b9a0" opacity="0.66"/><use href="#rmseat" x="27" y="191"/><use href="#rmseat" x="27" y="230"/><use href="#rmseat" x="55" y="191"/><use href="#rmseat" x="55" y="230"/><use href="#rmseat" x="83" y="191"/><use href="#rmseat" x="83" y="230"/><rect x="22" y="204" width="90" height="31" fill="#6a3328" opacity="0.18"/><rect x="21" y="203" width="90" height="31" fill="#5d3027" opacity="0.2"/><rect x="20" y="202" width="90" height="29" fill="#723929"/><rect x="21" y="203" width="88" height="27" fill="#995134"/><rect x="21" y="203" width="88" height="1" fill="#dd8a45"/><rect x="21" y="229" width="88" height="1" fill="#693829"/><rect x="20" y="199" width="90" height="26" fill="#75402e"/><rect x="21" y="200" width="88" height="24" fill="#c57c46"/><rect x="21" y="200" width="88" height="1" fill="#ffd58c"/><rect x="21" y="223" width="88" height="1" fill="#9c5436"/><rect x="21" y="200" width="88" height="21" fill="#dc9652"/><rect x="21" y="200" width="88" height="1" fill="#ffd588"/><rect x="21" y="219" width="88" height="2" fill="#f5b664"/><rect x="21" y="205" width="88" height="1" fill="#c97c41"/><rect x="21" y="210" width="88" height="1" fill="#c97c41"/><rect x="21" y="215" width="88" height="1" fill="#c97c41"/><use href="#rmpaper" x="30" y="204"/><use href="#rmpaper" x="68" y="211"/><use href="#rmmug" x="88" y="205"/><use href="#rmmug" x="42" y="214"/><rect x="48" y="203" width="15" height="10" fill="#43373c"/><rect x="49" y="204" width="13" height="8" fill="#375269"/><rect x="49" y="204" width="13" height="1" fill="#7fb7b7"/><rect x="47" y="213" width="17" height="3" fill="#c0c8b7"/><rect x="50" y="214" width="11" height="1" fill="#827971"/><rect x="358" y="164" width="111" height="94" fill="#6a3328" opacity="0.18"/><rect x="357" y="163" width="111" height="94" fill="#5d3027" opacity="0.2"/><rect x="356" y="161" width="111" height="94" fill="#874730"/><rect x="357" y="162" width="109" height="92" fill="#b35e43"/><rect x="357" y="162" width="109" height="1" fill="#f2a768"/><rect x="359" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="372" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="385" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="398" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="411" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="424" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="437" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="450" y="164" width="6" height="88" fill="#fff1b6" opacity="0.055"/><rect x="359" y="164" width="105" height="4" fill="url(#rmrug)"/><rect x="359" y="248" width="105" height="4" fill="url(#rmrug)"/><rect x="359" y="167" width="1" height="82" fill="#f2a768"/><rect x="463" y="167" width="1" height="82" fill="#f2a768"/><rect x="362" y="169" width="99" height="1" fill="#f2a768" opacity="0.66"/><rect x="362" y="246" width="99" height="1" fill="#f2a768" opacity="0.66"/><rect x="373" y="174" width="83" height="32" fill="#6a3328" opacity="0.18"/><rect x="372" y="173" width="83" height="32" fill="#5d3027" opacity="0.2"/><rect x="371" y="171" width="83" height="32" fill="#513a37"/><rect x="372" y="172" width="81" height="30" fill="#245356"/><rect x="372" y="172" width="81" height="1" fill="#6b9181"/><rect x="372" y="201" width="81" height="1" fill="#213e46"/><rect x="376" y="172" width="24" height="16" fill="#2a585c"/><rect x="377" y="173" width="22" height="14" fill="#3a817a"/><rect x="377" y="173" width="22" height="1" fill="#65af94"/><rect x="377" y="186" width="22" height="1" fill="#29645f"/><rect x="376" y="187" width="24" height="12" fill="#2c5c59"/><rect x="377" y="188" width="22" height="10" fill="#58a08a"/><rect x="377" y="188" width="22" height="1" fill="#7fc4a4"/><rect x="377" y="197" width="22" height="1" fill="#347a70"/><rect x="400" y="172" width="24" height="16" fill="#2a585c"/><rect x="401" y="173" width="22" height="14" fill="#3a817a"/><rect x="401" y="173" width="22" height="1" fill="#65af94"/><rect x="401" y="186" width="22" height="1" fill="#29645f"/><rect x="400" y="187" width="24" height="12" fill="#2c5c59"/><rect x="401" y="188" width="22" height="10" fill="#58a08a"/><rect x="401" y="188" width="22" height="1" fill="#7fc4a4"/><rect x="401" y="197" width="22" height="1" fill="#347a70"/><rect x="424" y="172" width="24" height="16" fill="#2a585c"/><rect x="425" y="173" width="22" height="14" fill="#3a817a"/><rect x="425" y="173" width="22" height="1" fill="#65af94"/><rect x="425" y="186" width="22" height="1" fill="#29645f"/><rect x="424" y="187" width="24" height="12" fill="#2c5c59"/><rect x="425" y="188" width="22" height="10" fill="#58a08a"/><rect x="425" y="188" width="22" height="1" fill="#7fc4a4"/><rect x="425" y="197" width="22" height="1" fill="#347a70"/><rect x="369" y="182" width="8" height="18" fill="#294c4d"/><rect x="370" y="183" width="6" height="16" fill="#39847a"/><rect x="370" y="183" width="6" height="1" fill="#7bbca1"/><rect x="370" y="198" width="6" height="1" fill="#235457"/><rect x="447" y="182" width="8" height="18" fill="#294c4d"/><rect x="448" y="183" width="6" height="16" fill="#39847a"/><rect x="448" y="183" width="6" height="1" fill="#7bbca1"/><rect x="448" y="198" width="6" height="1" fill="#235457"/><rect x="379" y="178" width="11" height="11" fill="#87513c"/><rect x="380" y="179" width="9" height="9" fill="#e6a336"/><rect x="380" y="179" width="9" height="1" fill="#ffc676"/><rect x="380" y="187" width="9" height="1" fill="#b76132"/><rect x="382" y="181" width="4" height="4" fill="#ffe1a5" opacity="0.35"/><rect x="433" y="178" width="11" height="11" fill="#87513c"/><rect x="434" y="179" width="9" height="9" fill="#d86646"/><rect x="434" y="179" width="9" height="1" fill="#ffc676"/><rect x="434" y="187" width="9" height="1" fill="#b76132"/><rect x="436" y="181" width="4" height="4" fill="#ffe1a5" opacity="0.35"/><use href="#rmpot" x="347" y="154"/><use href="#rmpot" x="451" y="142"/><rect x="392" y="219" width="49" height="16" fill="#6a3328" opacity="0.18"/><rect x="391" y="218" width="49" height="16" fill="#5d3027" opacity="0.2"/><rect x="390" y="216" width="49" height="16" fill="#75402e"/><rect x="391" y="217" width="47" height="14" fill="#c57c46"/><rect x="391" y="217" width="47" height="1" fill="#ffd58c"/><rect x="391" y="230" width="47" height="1" fill="#9c5436"/><rect x="391" y="217" width="47" height="11" fill="#edaf6a"/><use href="#rmmug" x="396" y="219"/><use href="#rmpaper" x="421" y="219"/><rect x="408" y="220" width="9" height="2" fill="#42675b"/><rect x="408" y="222" width="9" height="2" fill="#ffa743"/><rect x="408" y="224" width="9" height="2" fill="#b25143"/><rect x="0" y="0" width="480" height="2" fill="#60342b"/><rect x="0" y="0" width="2" height="270" fill="#60342b"/><rect x="478" y="0" width="2" height="270" fill="#60342b"/><rect x="0" y="268" width="480" height="2" fill="#60342b"/><rect x="2" y="266" width="476" height="2" fill="#8c5136"/><rect x="2" y="2" width="476" height="1" fill="#b07049"/></g></svg>
+</div>
+</div>
+</div>
+<div class="roomCaption"><p>Rolün görevlerini görmek için bir karakter seç. <span class="shiftHint">Odayı yana kaydırabilirsin.</span></p><p>Yeşil balonlar Codex aşamasını gösterir. Diğer hareketler temsilidir.</p></div>
+<div id="roleLinks" aria-label="Ekip üyeleri"></div>
+<section id="bossDesk" aria-labelledby="bossTitle">
+<div class="bossBar"><h2 id="bossTitle">Patron Masası</h2><span id="bossStatus" role="status">Bağlı değil</span><button type="button" id="bossConnect">Klasörü bağla</button></div>
+<p id="bossGuide">Bilgisayarında <strong>Ofisi-Baslat.cmd</strong> dosyasını aç ve pencereyi açık tut. Chrome veya Edge’de <strong>Klasörü bağla</strong> ile yalnızca yanındaki <strong>KiyiBaglanti</strong> klasörünü seç. Okuma ve yazma izni ver.</p>
+<p id="bossNotice" role="status"></p>
+<form id="bossForm">
+<p>Her iş için yeni bir klasör açılır. En fazla 40 metin veya kaynak kod dosyası kaydedilir. Toplam sınır 2 MB’tır. Başlatıcı yalnızca bu iş için kaydettiği dosyaları diskten tekrar okur. Testçi bu içerikleri Codex üzerinden değerlendirir. Üretilen programları çalıştırmaz.</p>
+<label for="bossOrder"><strong>Müdüre emrin</strong></label>
+<textarea id="bossOrder" rows="3" maxlength="4000" placeholder="Haftanın beş iş gününü plan.csv dosyasına yaz ve satırları doğrula." required></textarea>
+<label class="consent"><input type="checkbox" required id="bossConsent"><span>Emrimin planlama için Codex’e gönderilmesine izin veriyorum. Planı onaylarsam geliştirme için emrim ve planım, içerik denetimi için de bu işe ait yeni dosyaların diskten okunan içeriği Codex’e gönderilecek. Hesap kotam kullanılabilir. Gizli bilgi paylaşmayacağım.</span></label>
+<button type="submit" class="bossPrimary" id="bossSend" disabled>Emri gönder ve plan al</button>
+</form>
+<article id="bossResults" hidden>
+<div><h3>Emir</h3><pre id="bossRequest"></pre></div>
+<div><h3>Ahmet · Müdürün planı</h3><pre id="bossPlan"></pre></div>
+<div id="bossDecision" hidden>
+<p>Onayladığında Codex geliştiricisi dosyaları hazırlayacak. Başlatıcı yeni teslimleri diskten tekrar okuyup içeriklerini Codex’e gönderecek. Testçi yalnızca bu içerikleri değerlendirecek, programları çalıştırmayacak. İki aşama da hesap kotanı kullanabilir.</p>
+<div class="bossBar"><button class="bossPrimary" id="bossApprove" type="button">Planı onayla ve başlat</button><button id="bossCancel" type="button">Planı iptal et</button></div>
+</div>
+<div><h3>Elif · Geliştirme</h3><pre id="bossDevelopment"></pre></div>
+<div><h3>Zeynep · Test sonucu</h3><pre id="bossTest"></pre></div>
+<div><h3>İş klasörü</h3><pre id="bossFolder"></pre></div>
+</article>
+</section>
+</section>
 <div id="boardError" role="alert"></div>
+<section id="home">
 <div class="board">
 <section class="detail">
 <h2>Notların</h2>
@@ -250,6 +441,25 @@ dialog{padding:21px}}
 </section>
 </div>
 <h2>Çalışma alanların</h2><div class="cards"></div>
+<section id="backup" class="detail" aria-labelledby="backupTitle">
+<h2 id="backupTitle">Yedekleme</h2>
+<p>Profil, tema, kayıtlı notlar, görevler, rol atamaları ve etkinlikler tek bir JSON dosyasında saklanır. Dosya şifrelenmez. Güvenli bir yerde tut.</p>
+<p><strong>kisayollar.txt</strong> ve <strong>GOREVLER.md</strong> bu yedeğe dahil değildir. Bu iki dosyayı ayrıca kopyala.</p>
+<div class="backupActions">
+<button id="downloadBackup" type="button">Yedek indir</button>
+<label>Yedek seç<input type="file" accept=".json,application/json" id="backupFile"></label>
+</div>
+<div id="restorePreview" class="confirmation" hidden>
+<strong>Yedek içeriği</strong>
+<p id="backupSummary"></p>
+<p>Onaylarsan bu tarayıcıdaki profilin ve Panel kayıtların yedekteki verilerle değişir. Önce mevcut verilerini indirmen önerilir.</p>
+<div class="actions">
+<button type="button" id="cancelRestore">Vazgeç</button>
+<button type="button" id="restoreBackup">Onayla ve geri yükle</button>
+</div>
+</div>
+<p id="backupStatus" role="status"></p>
+</section>
 </section>
 <section id="info" hidden><h2></h2><div class="detail"><p></p>
 <div id="desktop" hidden>
@@ -261,6 +471,87 @@ dialog{padding:21px}}
 </ol>
 <p>Dosya yolları Kiyi.exe’nin yanındaki <strong>kisayollar.txt</strong> dosyasında saklanır. Bu dosya kişisel bilgiler içerebilir. Ağ sürücüleri ve bağlantılı klasörler desteklenmez.</p>
 </div>
+<div id="assistantView" hidden>
+<p id="assistantStatus" role="status">Yerel Türkçe model Panel sorularını sınıflandırır ve notlardan önemli cümleleri seçer. Genel sohbet modeli değildir. Yalnızca hava durumu için izninle internete bağlanılır.</p>
+<div id="examples" role="group" aria-label="Örnek sorular"></div>
+<div class="board">
+<form id="questionForm" class="role">
+<label for="question">Bir soru sor</label>
+<textarea id="question" placeholder="Örneğin, kaç görevim kaldı?" rows="4" required maxlength="4000"></textarea>
+<button id="ask" type="submit">Yanıtla</button>
+</form>
+<form id="summaryForm" class="role">
+<label for="notePicker">Panel’den bir not seç</label>
+<select id="notePicker" required aria-describedby="notePreview"></select>
+<p id="notePreview" tabindex="0"></p>
+<button id="summarize" type="submit" disabled>Notu özetle</button>
+</form>
+</div>
+<section class="answerBox" aria-labelledby="answerTitle">
+<h3 id="answerTitle">Yanıt</h3>
+<p id="answer" aria-live="polite">Yanıtın burada görünecek.</p>
+</section>
+<div class="board">
+<form id="assistantTaskForm" class="role">
+<label for="assistantTaskText">Panel’e görev ekle</label>
+<p>Buraya yazabilir veya soru alanına “Görev ekle: Raporu hazırla” komutunu girebilirsin.</p>
+<input id="assistantTaskText" type="text" maxlength="500" placeholder="Görev metni" required>
+<button type="submit" id="previewTask">Görevi önizle</button>
+<div class="confirmation" id="taskPreview" hidden>
+<strong>Bu görev tarihsiz olarak eklensin mi?</strong>
+<p id="taskProposal"></p>
+<div class="actions">
+<button type="button" id="cancelTask">İptal</button>
+<button type="button" id="approveTask">Onayla ve ekle</button>
+</div>
+</div>
+<p id="taskResult" role="status"></p>
+</form>
+<form class="role" id="weatherForm">
+<label for="city">Hava durumu</label>
+<p>Şehir merkezine ait güncel sıcaklık ve rüzgâr bilgisi. Cihaz konumun kullanılmaz.</p>
+<select id="city"></select>
+<button id="previewWeather" type="submit">İstek ayrıntılarını göster</button>
+<div class="confirmation" id="weatherConsent" hidden>
+<strong>Bu istek için izin veriyor musun?</strong>
+<p id="weatherDetails"></p>
+<div class="actions">
+<button type="button" id="cancelWeather">İptal</button>
+<button type="button" id="approveWeather">İzin ver ve getir</button>
+</div>
+</div>
+<p id="weatherResult" role="status"></p>
+</form>
+</div>
+</div>
+<div id="officeView" hidden>
+<section class="watch" aria-labelledby="watchTitle">
+<h3 id="watchTitle">Canlı iş takibi</h3>
+<p>Chrome veya Edge’de proje klasöründeki <strong>GOREVLER.md</strong> dosyasını seç. Takip sırasında dosya iki saniyede bir okunur. Dosyada değişiklik yapılmaz ve kayıtlar Panel’e aktarılmaz.</p>
+<div class="watchControls">
+<button type="button" id="watchStart">GOREVLER.md seç</button>
+<button type="button" id="watchStop" disabled>Takibi durdur</button>
+</div>
+<p id="watchStatus" role="status">Takip kapalı.</p>
+<p id="watchLast"></p>
+<div class="watchTable" hidden tabindex="0" role="region" aria-label="Dosyadaki görevler">
+<table aria-label="GOREVLER.md görev durumları">
+<thead><tr><th scope="col">No</th><th scope="col">Görev</th><th scope="col">Sorumlu</th><th scope="col">Durum</th></tr></thead>
+<tbody id="watchRows"></tbody>
+</table>
+</div>
+</section>
+<h3>Yerel görev atamaları</h3>
+<form id="assignForm">
+<label>Görev seç<select id="officeTask"></select></label>
+<label id="newOffice">Yeni görev<input type="text" id="officeText" placeholder="Görevi yaz" required maxlength="500"></label>
+<label>Sorumlu<select id="officeRole" required></select></label>
+<button type="submit" id="assign">Görev ata</button>
+</form>
+<p id="assignStatus" role="status"></p>
+<div id="roles" class="board"></div>
+<button id="returnOffice" type="button">Ofise dön ↑</button>
+</div>
 <a class="back" href="#panel">Panele dön</a></div></section>
 </main>
 <footer><span>Kıyı · Kişisel merkez</span><span>Çevrimdışı kullanım</span></footer>
@@ -269,8 +560,8 @@ dialog{padding:21px}}
 const pages=[
  ['panel','Panel','grid'],
  ['masaustu','Masaüstü','screen','Dosya ve uygulama kısayolları','','Windows’ta kısayollarını Kıyı Masaüstü penceresinden yönetebilirsin.'],
- ['sanal-ofis','Sanal Ofis','office','Ekip ve görev takibi','Faz 6 ve 7','Müdür, Geliştirici, Testçi ve Hata Ayıklayıcıya görev atayabilecek ve işlerin durumunu canlı takip edebileceksin.'],
- ['asistan','Asistan','star','Türkçe sohbet ve not özetleri','Faz 8 ve 9','Asistana soru sorabilecek, notlarını özetletebilecek ve onayınla görev ekletebileceksin.']
+ ['sanal-ofis','Sanal Ofis','office','Ekip ve görev takibi','','Buradaki rol atamaları yalnızca tarayıcıya kaydedilir. Codex ajanlarına emir vermek için yukarıdaki Patron Masası’nı kullan.'],
+ ['asistan','Asistan','star','Türkçe sorular ve not özetleri','','Görevlerini, bugünkü etkinliklerini veya not sayını sor. Bir not seçerek kısa özetini de alabilirsin.']
 ];
 const el=s=>document.querySelector(s);
 const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -279,7 +570,7 @@ for(const [id,name,symbol,desc] of pages){
  if(desc) el('.cards').insertAdjacentHTML('beforeend','<a class="card" href="#'+id+'"><div class="row"><span class="tile">'+icon(symbol)+'</span>'+icon('arrow')+'</div><h3>'+name+'</h3><p>'+desc+'</p></a>');
 }
 const storageKey='kiyi.profile.v1';
-let profile={name:'',theme:'light'},timer;
+let profile={name:'',theme:'light'},timer,profileRaw=null,profileUnreadable=false;
 function notice(text,warning=false){
  clearTimeout(timer);
  el('#notice').classList.toggle('warning',warning);
@@ -287,12 +578,13 @@ function notice(text,warning=false){
  if(!warning)timer=setTimeout(()=>el('#notice').textContent='',3500);
 }
 try{
- const saved=JSON.parse(localStorage.getItem(storageKey));
+ profileRaw=localStorage.getItem(storageKey);
+ const saved=JSON.parse(profileRaw);
  if(saved!==null){
   if(typeof saved.name!=='string'||!['light','dark'].includes(saved.theme))throw Error();
   profile={name:saved.name.trim().slice(0,40),theme:saved.theme};
  }
-}catch{notice('Ayarların okunamadı. Varsayılan görünüm açıldı.',true)}
+}catch{profileUnreadable=true;notice('Ayarların okunamadı. Varsayılan görünüm açıldı.',true)}
 document.documentElement.dataset.theme=profile.theme;
 const dialog=el('dialog');
 el('#profile').onclick=()=>{
@@ -309,6 +601,8 @@ el('form').onsubmit=event=>{
  clock();
  try{
   localStorage.setItem(storageKey,JSON.stringify(profile));
+  profileRaw=JSON.stringify(profile);
+  profileUnreadable=false;
   notice('Profil ve tema kaydedildi.');
  }catch{notice('Ayarların kaydedilemedi. Değişiklikler yalnızca bu sayfa açıkken geçerli.',true)}
 };
@@ -423,6 +717,79 @@ el('#eventForm').onsubmit=event=>{
   field.focus();
  }
 };
+const roles=new Map([
+ ['manager',['Müdür','İsteği netleştirir, planlar ve görevleri dağıtır.']],
+ ['developer',['Geliştirici','Atanan işi yapar ve değişiklikleri kaydeder.']],
+ ['tester',['Testçi','İşi çalıştırır, sonucu doğrular ve hataları bildirir.']],
+ ['debugger',['Hata ayıklayıcı','Tekrarlanan hatanın kök nedenini bulur ve çözüm önerir.']]
+]);
+const officeTask=el('#officeTask'),officeRole=el('#officeRole'),officeText=el('#officeText');
+function selectTask(value){
+ officeTask.value=value;
+ const isNew=value==='new';
+ el('#newOffice').hidden=!isNew;
+ officeText.disabled=!isNew;
+ officeRole.required=isNew;
+ officeRole.replaceChildren(new Option(isNew?'Rol seç':'Atamayı kaldır',''));
+ for(const [key,[title]] of roles)officeRole.add(new Option(title,key));
+ const task=board.tasks[value];
+ officeRole.value=roles.has(task?.role)?task.role:'';
+ el('#assignStatus').textContent='';
+ updateAssign();
+}
+function updateAssign(){
+ const task=board.tasks[officeTask.value];
+ el('#assign').disabled=!!task&&(task.role||'')===officeRole.value;
+ el('#assign').textContent=!task||!task.role?'Görev ata':officeRole.value?'Sorumluyu değiştir':'Atamayı kaldır';
+}
+function drawOffice(value='new'){
+ officeTask.replaceChildren(new Option('Yeni görev oluştur','new'));
+ el('#roles').replaceChildren();
+ for(const [key,[title,description]] of roles){
+  const block=node('section'),list=node('ul'),empty=node('p','Atanmış görev yok.');
+  block.className='role';
+  block.tabIndex=-1;
+  block.dataset.role=key;
+  block.setAttribute('aria-label',title+' görevleri');
+  list.id=key;
+  empty.className='empty';
+  block.append(node('h3',title),node('p',description),list,empty);
+  el('#roles').append(block);
+ }
+ board.tasks.forEach((task,index)=>{
+  const owner=roles.get(task.role)?.[0]||'Atanmamış';
+  officeTask.add(new Option((index+1)+'. '+task.text+' · '+owner,String(index)));
+  if(!roles.has(task.role))return;
+  const li=node('li'),body=node('div'),edit=node('button','Değiştir');
+  const date=task.date?task.date.split('-').reverse().join('.'):'Tarihsiz';
+  body.append(node('span',task.text),node('small',date+' · '+(task.done?'Tamamlandı':'Açık')));
+  edit.className='edit';
+  edit.type='button';
+  edit.setAttribute('aria-label','Sorumluyu değiştir, '+task.text);
+  edit.onclick=()=>{selectTask(String(index));officeRole.focus()};
+  li.append(body,edit);
+  el('#'+task.role).append(li);
+ });
+ selectTask(value);
+}
+officeTask.onchange=()=>selectTask(officeTask.value);
+officeRole.onchange=updateAssign;
+officeText.oninput=()=>officeText.setCustomValidity(officeText.value.trim()?'':'Lütfen görev yaz.');
+el('#assignForm').onsubmit=event=>{
+ event.preventDefault();
+ const tasks=board.tasks.slice(),role=officeRole.value,isNew=officeTask.value==='new';
+ if(isNew){
+  if(!officeText.value.trim()||!roles.has(role))return;
+  tasks.unshift({text:officeText.value.trim(),done:false,date:'',role});
+ }else{
+  tasks[officeTask.value]={...tasks[officeTask.value],role};
+ }
+ if(!saveBoard({...board,tasks}))return;
+ if(isNew)officeText.value='';
+ drawTasks();
+ drawOffice(isNew?'new':officeTask.value);
+ el('#assignStatus').textContent=role?'Görev atandı. Sorumlu rol — '+roles.get(role)[0]+'.':'Atama kaldırıldı. Görev Panel’de kaldı.';
+};
 function drawTasks(){
  el('#dated').replaceChildren();
  el('#undated').replaceChildren();
@@ -455,6 +822,11 @@ function drawTasks(){
    }else due.value=board.tasks[index].date||'';
   };
   item.append(label,due);
+  if(roles.has(task.role)){
+   const owner=node('small','Sorumlu · '+roles.get(task.role)[0]);
+   owner.className='owner';
+   item.append(owner);
+  }
   el(task.date?'#dated':'#undated').append(item);
  });
  drawDay();
@@ -505,6 +877,786 @@ function clock(){
   }
  }
 }
+const watchStart=el('#watchStart'),watchStop=el('#watchStop'),watchStatus=el('#watchStatus');
+let watcher=null;
+function readTable(markdown){
+ const lines=markdown.split(/\r?\n/);
+ const cells=line=>line.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(s=>s.trim().replace(/\\\|/g,'|'));
+ const header=lines.findIndex(line=>{
+  const names=cells(line).map(s=>s.toLocaleLowerCase('tr-TR'));
+  return ['numara','no','#'].includes(names[0])&&names[1]==='görev'&&names[2]==='sorumlu'&&names[3]==='durum';
+ });
+ if(header<0||!cells(lines[header+1]||'').slice(0,4).every(s=>/^:?-{3,}:?$/.test(s)))return null;
+ const rows=[];
+ for(const line of lines.slice(header+2)){
+  if(!line.includes('|'))break;
+  const [id,title,owner,status]=cells(line);
+  if(!id||!title||!owner||!status)return null;
+  const state=status.replace(/[*_`]/g,'').toLocaleLowerCase('tr-TR');
+  if(!['bekliyor','yapılıyor','testte','bitti'].includes(state))return null;
+  rows.push([id,title,owner,state]);
+ }
+ return rows.length?rows:null;
+}
+function displayTable(rows){
+ const fragment=document.createDocumentFragment();
+ for(const [id,title,owner,state] of rows){
+  const row=node('tr'),cell=node('td'),badge=node('span',state);
+  badge.className='watchState';
+  badge.dataset.state=state;
+  cell.append(badge);
+  row.append(node('td',id),node('td',title),node('td',owner),cell);
+  fragment.append(row);
+ }
+ el('#watchRows').replaceChildren(fragment);
+ el('.watchTable').hidden=false;
+}
+function endWatch(message){
+ if(watcher)clearTimeout(watcher.timer);
+ watcher=null;
+ watchStart.disabled=false;
+ watchStop.disabled=true;
+ watchStatus.textContent=message+(el('.watchTable').hidden?'':' Son okunan tablo gösteriliyor.');
+}
+async function pollWatch(session){
+ if(session!==watcher)return;
+ try{
+  const file=await session.handle.getFile();
+  if(session!==watcher)return;
+  if(file.size>2097152){endWatch('Dosya 2 MB sınırını aşıyor. Takip durdu.');return}
+  const text=await file.text();
+  if(session!==watcher)return;
+  const rows=readTable(text);
+  if(!rows){
+   watchStatus.textContent='Görev tablosu okunamadı. Başlıkları ve durumları kontrol et. Tekrar denenecek.';
+   el('.watchTable').hidden=true;
+   session.last=null;
+  }else{
+   if(session.last!==text){
+    displayTable(rows);
+    session.last=text;
+    watchStatus.textContent='Takip açık · '+rows.length+' görev · '+rows.filter(row=>row[3]==='bitti').length+' bitti';
+   }
+   el('#watchLast').textContent='Son başarılı kontrol · '+new Date().toLocaleString('tr-TR');
+  }
+ }catch(error){
+  if(session!==watcher)return;
+  if(error.name==='NotAllowedError'||error.name==='SecurityError'){
+   endWatch('Okuma izni yok. Dosyayı yeniden seç.');return;
+  }
+  if(error.name==='NotFoundError'){
+   endWatch('Dosya bulunamadı. Yeni konumundan tekrar seç.');return;
+  }
+  watchStatus.textContent='Dosya okunamadı. Sonuçlar güncel olmayabilir. Tekrar denenecek.';
+  session.last=null;
+ }
+ session.timer=setTimeout(()=>pollWatch(session),2000);
+}
+watchStop.onclick=()=>endWatch('Takip durduruldu.');
+if(typeof window.showOpenFilePicker!=='function'){
+ watchStart.disabled=true;
+ watchStatus.textContent='Bu tarayıcı yerel dosya takibini desteklemiyor. Sayfayı masaüstü Chrome veya Edge’de aç.';
+}
+watchStart.onclick=async()=>{
+ watchStart.disabled=true;
+ try{
+  const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Markdown',accept:{'text/markdown':['.md']}}]});
+  if(handle.name.toLowerCase()!=='gorevler.md'){endWatch('Lütfen GOREVLER.md dosyasını seç.');return}
+  el('.watchTable').hidden=true;
+  el('#watchRows').replaceChildren();
+  el('#watchLast').textContent='';
+  watchStatus.textContent='Dosya okunuyor…';
+  watchStop.disabled=false;
+  watcher={handle,last:null};
+  pollWatch(watcher);
+ }catch(error){
+  endWatch(error.name==='AbortError'?'Dosya seçimi iptal edildi.':'Dosya seçilemedi. Tarayıcının okuma iznini kontrol et.');
+ }
+};
+window.addEventListener('pagehide',()=>{if(watcher)endWatch('Takip durduruldu.')});
+const notePicker=el('#notePicker'),question=el('#question');
+let selectedNote='';
+function previewNote(){
+ selectedNote=board.notes[notePicker.value]||'';
+ el('#summarize').disabled=!selectedNote;
+ el('#notePreview').textContent=selectedNote||(board.notes.length?'Seçtiğin notun metni burada görünecek.':'Önce Panel’de bir not ekle.');
+}
+function drawAssistant(){
+ notePicker.replaceChildren(new Option('Not seç',''));
+ notePicker.disabled=!board.notes.length;
+ board.notes.forEach((note,index)=>{
+  const line=note.replace(/\s+/g,' ');
+  notePicker.add(new Option((index+1)+'. '+line.slice(0,75)+(line.length>75?'…':''),String(index)));
+ });
+ const match=board.notes.indexOf(selectedNote);
+ notePicker.value=match<0?'':String(match);
+ previewNote();
+}
+notePicker.onchange=previewNote;
+question.oninput=()=>question.setCustomValidity(question.value.trim()?'':'Lütfen bir soru yaz.');
+// Örnek soruların sözcük ve üçlü harf dizilerini TF-IDF ile ağırlıklandır.
+const samples={
+ total:['Kaç görevim var?','Toplam kaç görev var','Görev sayısı nedir','Görevlerim neler','Görevleri listele','Görevlerimi göster','Kaç tane görevim bulunuyor','Görev durumum nasıl'],
+ done:['Hangi görevler tamamlandı?','Tamamladığım görevleri göster','Kaç görev bitti','Kaç görev tamamladım','Kaç görevim tamamlandı','Biten görevler','Tamamlanan görev sayısı nedir','Bitirdiğim görevler neler','Tamamlanan görevlerimi listele'],
+ open:['Kaç görevim kaldı?','Açık görevlerim neler','Bekleyen görevleri göster','Kalan görevler','Tamamlanmamış görevler','Hangi görevler bitmedi','Tamamlanmayan görev sayısı','Kaç görev bekliyor','Yapılacak işlerim neler'],
+ today:['Bugün hangi görevlerim var?','Bugünkü görevleri göster','Bugün kaç görevim var','Bugün ne yapacağım','Bugünün görevleri neler'],
+ events:['Bugün hangi etkinliklerim var?','Bugünkü etkinlikler','Bugün kaç etkinlik var','Bugün takvimimde ne var','Bugünün etkinliklerini göster','Bugünkü programım nedir','Bugün etkinliğim var mı','Bugün ne var'],
+ notes:['Kaç notum var?','Not sayısı nedir','Kaç tane not kaydettim','Toplam notlarım kaç tane','Notlarımın sayısını göster','Kaç not var','Notlarım kaç adet']
+};
+function words(text){
+ return text.toLocaleLowerCase('tr-TR').normalize('NFC').match(/[\p{L}\p{N}]+/gu)||[];
+}
+function features(text){
+ const counts=new Map();
+ function add(key,weight){counts.set(key,(counts.get(key)||0)+weight)}
+ for(const word of words(text)){
+  add(word,1);
+  for(let i=0;i+3<=word.length;i++)add('#'+word.slice(i,i+3),.45);
+ }
+ return counts;
+}
+const examples=Object.entries(samples).flatMap(([intent,phrases])=>phrases.map(phrase=>({intent,counts:features(phrase)})));
+const frequency=new Map();
+for(const sample of examples)for(const key of sample.counts.keys())frequency.set(key,(frequency.get(key)||0)+1);
+function vector(counts){
+ const weighted=new Map();
+ let sum=0;
+ for(const [key,count] of counts){
+  const weight=count*(1+Math.log((examples.length+1)/(1+(frequency.get(key)||0))));
+  weighted.set(key,weight);
+  sum+=weight*weight;
+ }
+ for(const [key,weight] of weighted)weighted.set(key,weight/Math.sqrt(sum));
+ return weighted;
+}
+for(const sample of examples)sample.vector=vector(sample.counts);
+function classify(text){
+ const query=vector(features(text));
+ let best=.42,match='';
+ for(const sample of examples){
+  let score=0;
+  for(const [key,v] of sample.vector)score+=v*(query.get(key)||0);
+  if(score>best){match=sample.intent;best=score}
+ }
+ return match;
+}
+function answerQuestion(text){
+ const tasks=board.tasks,done=tasks.filter(t=>t.done),date=today();
+ const list=items=>items.length?'\n• '+items.map(t=>t.text).join('\n• '):'';
+ const intent=classify(text);
+ if(intent==='notes')return 'Panel’de '+board.notes.length+' notun var.';
+ if(intent==='events'){
+  const events=board.events.filter(e=>e.date===date);
+  return 'Bugün '+events.length+' etkinliğin var.'+list(events);
+ }
+ if(intent==='today'){
+  const todays=tasks.filter(t=>t.date===date);
+  return 'Bugün '+todays.length+' görevinden '+todays.filter(t=>t.done).length+' tanesi tamamlandı.'+list(todays);
+ }
+ if(intent==='done')return done.length+' görev tamamlandı.'+list(done);
+ if(intent==='open')return (tasks.length-done.length)+' açık görevin var.'+list(tasks.filter(t=>!t.done));
+ if(intent==='total')return 'Toplam '+tasks.length+' görevin var. '+done.length+' görev tamamlandı, '+(tasks.length-done.length)+' görev açık.'+list(tasks);
+ return 'Bu soruyu yanıtlayamıyorum. Görevlerini, bugünkü etkinliklerini veya not sayını sorabilirsin.';
+}
+function summarizeNote(text){
+ const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('tr',{granularity:'sentence'}):null;
+ const sentences=lines.flatMap(line=>segmenter?Array.from(segmenter.segment(line),part=>part.segment.trim()):line.split(/(?<=[.!?])\s+/));
+ if(sentences.length<2)return 'Not tek cümleden oluşuyor.\n'+text;
+ const counts=new Map(),stop=new Set(words('bir bu şu için ile olan olarak ama veya daha kadar gibi çok her'));
+ const entries=sentences.map((sentence,index)=>{
+  const terms=new Set(words(sentence).filter(w=>w.length>2&&!stop.has(w)));
+  for(const word of terms)counts.set(word,(counts.get(word)||0)+1);
+  return {sentence,index,terms};
+ });
+ for(const entry of entries){
+  let score=0;
+  for(const word of entry.terms)score+=1+Math.log(counts.get(word));
+  entry.score=score/Math.sqrt(entry.terms.size||1)+(/\d/.test(entry.sentence)?1:0)+(entry.index===0 ? 0.5 : 0);
+ }
+ const selected=[],seen=new Set();
+ for(const entry of entries.sort((a,b)=>b.score-a.score)){
+  if(seen.has(entry.sentence))continue;
+  seen.add(entry.sentence);
+  selected.push(entry);
+  if(selected.length>=Math.min(3,Math.ceil(entries.length/3)))break;
+ }
+ return selected.sort((a,b)=>a.index-b.index).map(e=>e.sentence).join(' ');
+}
+function showResponse(title,text){
+ el('#answerTitle').textContent=title;
+ el('#answer').textContent=text;
+}
+const taskInput=el('#assistantTaskText'),taskPreview=el('#taskPreview'),taskResult=el('#taskResult');
+let proposal='';
+function clearProposal(message=''){
+ proposal='';
+ taskPreview.hidden=true;
+ taskResult.textContent=message;
+}
+function proposeTask(text){
+ clearProposal();
+ if(!text||text.length>500){
+  taskResult.textContent='Lütfen 1 ile 500 karakter arasında bir görev yaz.';
+  taskInput.focus();
+  return;
+ }
+ proposal=text;
+ taskInput.value=text;
+ el('#taskProposal').textContent=text;
+ taskPreview.hidden=false;
+ el('#cancelTask').focus();
+}
+taskInput.oninput=()=>clearProposal();
+el('#assistantTaskForm').onsubmit=event=>{
+ event.preventDefault();
+ proposeTask(taskInput.value.trim());
+};
+el('#cancelTask').onclick=()=>{
+ clearProposal('İptal edildi. Görev eklenmedi.');
+ taskInput.focus();
+};
+el('#approveTask').onclick=()=>{
+ if(!proposal||proposal!==taskInput.value.trim())return;
+ const task={text:proposal,done:false,date:''};
+ if(!saveBoard({...board,tasks:[task,...board.tasks]})){
+  clearProposal('Görev kaydedilemedi. Panel kayıtlarını kontrol et ve yeniden önizle.');
+  return;
+ }
+ drawTasks();
+ clearProposal('Görev Panel’e eklendi.\n'+task.text);
+ taskInput.value='';
+ taskInput.focus();
+};
+el('#questionForm').onsubmit=event=>{
+ event.preventDefault();
+ const text=question.value.trim();
+ const command=text.match(/^(?:görev ekle|görev oluştur|yeni görev ekle|yeni görev|görevlere ekle)(?:\s*[:–-]\s*|\s+|$)([\s\S]*)$/iu);
+ const suffix=text.match(/^([\s\S]+?)\s+(?:diye |adında )?görev (?:ekle|oluştur)[.!]?$/iu);
+ if(command||suffix){
+  const task=(command||suffix)[1].trim().replace(/\s+/g,' ');
+  showResponse('Görev önerisi',task&&task.length<=500?'Önizlemeyi kontrol et. Onayın olmadan görev eklenmez.':'1 ile 500 karakter arasında bir görev yaz.');
+  proposeTask(task);
+  return;
+ }
+ showResponse('Yanıt',answerQuestion(text));
+};
+el('#summaryForm').onsubmit=event=>{
+ event.preventDefault();
+ if(selectedNote)showResponse('Not özeti · Seçilen cümleler',summarizeNote(selectedNote));
+};
+for(const intent of ['total','done','open','today','events','notes']){
+ const button=node('button',samples[intent][0]);
+ button.type='button';
+ button.onclick=()=>{
+  question.value=button.textContent;
+  question.setCustomValidity('');
+  el('#questionForm').requestSubmit();
+ };
+ el('#examples').append(button);
+}
+const cities=new Map([
+ ['Sivas',[39.7477,37.0179]],['Ankara',[39.9334,32.8597]],['İstanbul',[41.0082,28.9784]],['İzmir',[38.4237,27.1428]],
+ ['Adana',[37.0,35.3213]],['Antalya',[36.8969,30.7133]],['Bursa',[40.1885,29.061]],
+ ['Diyarbakır',[37.9144,40.2306]],['Erzurum',[39.9,41.27]],['Eskişehir',[39.7767,30.5206]],
+ ['Gaziantep',[37.0662,37.3833]],['Kayseri',[38.721,35.4875]],['Konya',[37.8746,32.4932]],
+ ['Mersin',[36.8121,34.6415]],['Samsun',[41.2867,36.33]],['Trabzon',[41.0027,39.7168]]
+]);
+const city=el('#city'),consent=el('#weatherConsent'),weatherResult=el('#weatherResult');
+for(const name of cities.keys())city.add(new Option(name,name));
+let pendingCity='';
+function clearConsent(message=''){
+ pendingCity='';
+ consent.hidden=true;
+ weatherResult.textContent=message;
+}
+city.onchange=()=>clearConsent();
+el('#weatherForm').onsubmit=event=>{
+ event.preventDefault();
+ if(city.disabled||!cities.has(city.value))return;
+ clearConsent();
+ pendingCity=city.value;
+ const [lat,lon]=cities.get(pendingCity);
+ el('#weatherDetails').textContent=pendingCity+' merkezi ('+lat+', '+lon+') için koordinatlar Open-Meteo’ya gönderilecek. Servis IP adresini görebilir. Notlar ve görevler gönderilmez. İzin tek kullanımlıktır.';
+ consent.hidden=false;
+ el('#cancelWeather').focus();
+};
+el('#cancelWeather').onclick=()=>{
+ clearConsent('İptal edildi. İstek gönderilmedi.');
+ city.focus();
+};
+function weatherText(code){
+ if(code===0)return 'Açık';
+ if(code===1)return 'Çoğunlukla açık';
+ if(code===2)return 'Parçalı bulutlu';
+ if(code===3)return 'Kapalı';
+ if([45,48].includes(code))return 'Sisli';
+ if([56,57].includes(code))return 'Donan çisenti';
+ if([51,53,55].includes(code))return 'Çisenti';
+ if([66,67].includes(code))return 'Donan yağmur';
+ if([61,63,65].includes(code))return 'Yağmurlu';
+ if([71,73,75,77,85,86].includes(code))return 'Kar yağışlı';
+ if([80,81,82].includes(code))return 'Sağanak yağışlı';
+ if([95,96,99].includes(code))return 'Gök gürültülü fırtına';
+ return 'Hava kodu '+code;
+}
+el('#approveWeather').onclick=async()=>{
+ if(!pendingCity||pendingCity!==city.value||city.disabled)return;
+ const name=pendingCity,[lat,lon]=cities.get(name);
+ clearConsent();
+ if(!navigator.onLine){
+  weatherResult.textContent='Çevrimdışısın. İstek gönderilmedi. Bağlandığında tekrar izin vererek deneyebilirsin.';
+  return;
+ }
+ city.disabled=el('#previewWeather').disabled=true;
+ weatherResult.textContent=name+' için hava durumu alınıyor…';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,wind_speed_10m,weather_code';
+  const response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error();
+  const {current}=await response.json();
+  if(!current||![current.temperature_2m,current.wind_speed_10m,current.weather_code].every(Number.isFinite))throw Error();
+  weatherResult.textContent=name+' · '+weatherText(current.weather_code)+'\n'+current.temperature_2m.toLocaleString('tr-TR')+' °C · Rüzgâr '+current.wind_speed_10m.toLocaleString('tr-TR')+' km/sa\nKaynak Open-Meteo · '+new Date().toLocaleString('tr-TR');
+ }catch(error){
+  weatherResult.textContent=error.name==='AbortError'?'Hava durumu isteği zaman aşımına uğradı.':'Hava durumu alınamadı. İnternet bağlantını kontrol et veya daha sonra yeniden dene.';
+ }finally{
+  clearTimeout(timeout);
+  city.disabled=el('#previewWeather').disabled=false;
+ }
+};
+const fileInput=el('#backupFile'),backupStatus=el('#backupStatus'),restorePreview=el('#restorePreview');
+let pendingBackup=null,readId=0;
+function validBackup(data){
+ const fields=(obj,allowed)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>allowed.includes(k));
+ const validText=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
+ if(!fields(data,['format','version','profile','board'])||data.format!=='kiyi'||data.version!==1)return false;
+ const {profile:p,board:b}=data;
+ if(!fields(p,['name','theme'])||typeof p.name!=='string'||p.name.length>40||!['light','dark'].includes(p.theme))return false;
+ if(!fields(b,['notes','tasks','events'])||![b.notes,b.tasks,b.events].every(Array.isArray))return false;
+ return b.notes.every(s=>validText(s,10000))&&
+  b.tasks.every(t=>fields(t,['text','date','done','role'])&&validText(t.text,500)&&typeof t.done==='boolean'&&
+   (t.date===undefined||t.date===''||validDay(t.date))&&(t.role===undefined||t.role===''||roles.has(t.role)))&&
+  b.events.every(e=>fields(e,['text','date'])&&validDay(e.date)&&validText(e.text,500));
+}
+function resetRestore(message){
+ readId++;
+ pendingBackup=null;
+ restorePreview.hidden=true;
+ el('#backupSummary').textContent='';
+ fileInput.value='';
+ backupStatus.textContent=message;
+}
+function storageCurrent(){
+ return localStorage.getItem(boardKey)===original&&localStorage.getItem(storageKey)===profileRaw;
+}
+el('#downloadBackup').onclick=()=>{
+ try{
+  const data={format:'kiyi',version:1,profile,board};
+  if(unreadable||profileUnreadable||!validBackup(data)||!storageCurrent())throw Error();
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const link=node('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='Kiyi-'+today()+'-'+Date.now()+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  backupStatus.textContent='Yedek hazırlandı. Tarayıcının indirilenler listesini kontrol et.';
+ }catch{
+  backupStatus.textContent='Yedek hazırlanamadı. Yerel kayıtları ve tarayıcı izinlerini kontrol et. Başka pencerede değişiklik yaptıysan sayfayı yenile.';
+ }
+};
+fileInput.onchange=async()=>{
+ const file=fileInput.files[0],id=++readId;
+ pendingBackup=null;
+ restorePreview.hidden=true;
+ el('#backupSummary').textContent='';
+ backupStatus.textContent='';
+ if(!file)return;
+ try{
+  if(!/\.json$/i.test(file.name)||!file.size||file.size>32*1024*1024)throw Error();
+  const raw=await file.arrayBuffer();
+  if(id!==readId)return;
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+  if(!validBackup(data))throw Error();
+  const {profile:p,board:b}=data;
+  pendingBackup={data,original,profileRaw};
+  el('#backupSummary').textContent='Profil · '+(p.name||'İsimsiz')+' · '+(p.theme==='dark'?'Koyu':'Açık')+' tema\n'+
+   b.notes.length+' not · '+b.tasks.length+' görev · '+b.tasks.filter(t=>t.done).length+' tamamlandı · '+
+   b.tasks.filter(t=>t.role).length+' atama · '+b.events.length+' etkinlik';
+  restorePreview.hidden=false;
+  backupStatus.textContent='Yedek doğrulandı. Henüz değişiklik yapılmadı.';
+ }catch{
+  if(id===readId)resetRestore('Geçersiz yedek. En fazla 32 MB boyutunda geçerli bir Kıyı JSON dosyası seç. Kayıtlar değişmedi.');
+ }
+};
+el('#cancelRestore').onclick=()=>resetRestore('Geri yükleme iptal edildi. Kayıtlar değişmedi.');
+el('#restoreBackup').onclick=()=>{
+ if(!pendingBackup)return;
+ const next=pendingBackup.data;
+ const nextProfile=JSON.stringify(next.profile),nextBoard=JSON.stringify(next.board);
+ try{
+  if(pendingBackup.original!==original||pendingBackup.profileRaw!==profileRaw||!storageCurrent()){
+   resetRestore('Kayıtlar değişmiş. Sayfayı yenileyip yedeği yeniden seç.');
+   return;
+  }
+  if(editing!==-1||['#noteText','#taskText','#eventText'].some(s=>el(s).value.trim())){
+   backupStatus.textContent='Önce Panel’de düzenlediğin metni kaydet veya düzenlemeyi bitir.';
+   return;
+  }
+  // Önce küçük profil yazılır. İkinci işlem başarısızsa eski profil geri alınır.
+  localStorage.setItem(storageKey,nextProfile);
+  try{localStorage.setItem(boardKey,nextBoard)}
+  catch(error){
+   try{
+    if(profileRaw===null)localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey,profileRaw);
+   }catch{
+    resetRestore('Panel geri yüklenemedi. Eski profil de geri alınamadı. Tarayıcı ayarlarını kontrol et.');
+    return;
+   }
+   throw error;
+  }
+ }catch{
+  resetRestore('Geri yüklenemedi. Tarayıcının boş alanını ve kayıt iznini kontrol et. Önceki kayıtlar korundu.');
+  return;
+ }
+ original=nextBoard;
+ profileRaw=nextProfile;
+ profile=next.profile;
+ board=next.board;
+ unreadable=profileUnreadable=false;
+ document.documentElement.dataset.theme=profile.theme;
+ selectedNote='';
+ officeText.value='';
+ clearProposal();
+ boardError('');
+ notice('');
+ drawNotes();
+ drawTasks();
+ drawOffice();
+ drawAssistant();
+ showResponse('Yanıt','Yanıtın burada görünecek.');
+ clock();
+ resetRestore('Yedek geri yüklendi. Profil ve Panel kayıtları güncellendi.');
+};
+// Her karakterin yüzü, saç çizgisi, giysisi ve elindeki nesne ayrı piksel katmanlarıdır.
+const staff=[
+ ['Ahmet','manager',156,210,'Plan yapıyor','#25324d','#517099','#3a2726','#7d5145','#f2b686','#cc805d'],
+ ['Elif','developer',396,210,'Kod yazıyor','#246a60','#4eb796','#623629','#bf6545','#f8bd8b','#d78969'],
+ ['Mert','developer',600,210,'Kod okuyor','#245089','#4889d0','#202536','#54596d','#d89160','#ae6344'],
+ ['Zeynep','tester',396,408,'Test yapıyor','#783e8c','#b875c4','#392537','#78475c','#ffd4a0','#d28b64'],
+ ['Selin','tester',600,408,'Rapor yazıyor','#a33c38','#ed6f51','#8c4126','#dd8944','#f1b78a','#c87856'],
+ ['Deniz','debugger',838,222,'Kahve içiyor','#966322','#f4b840','#2c2734','#604359','#d99873','#a95c47']
+];
+function pixelPerson(index){
+ const [,,x,y,,shade,coat,hair,shine,skin,tan]=staff[index];
+ const ink='#291e2c',paper='#fff6db',dark='#313047',sole='#211e31';
+ const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+ const path=(d,fill)=>'<path d="'+d+'" fill="'+fill+'"/>';
+ const group=(name,body)=>'<g class="'+name+'">'+body+'</g>';
+ const hairShapes=[
+  'M6 12V6H8V4H11V2H20V4H23V7H24V13H21V9H18V7H16V9H12V10H9V14H7V12Z',
+  'M5 17V7H7V5H9V3H12V2H19V3H22V5H24V8H25V18H22V14H21V10H18V7H16V9H14V10H10V12H9V17Z',
+  'M5 11V7H7V4H10V2H14V3H16V1H21V3H23V5H25V10H23V14H21V9H18V10H16V8H13V9H9V13H7V11Z',
+  'M5 17V8H6V5H9V3H13V2H19V3H22V5H24V8H25V17H21V11H19V9H17V11H14V9H13V11H9V17Z',
+  'M6 16V7H8V5H10V3H16V2H19V4H22V6H24V14H21V10H18V7H16V9H14V11H10V13H9V16Z',
+  'M5 10V6H7V5H9V3H12V2H17V3H20V2H22V5H24V7H25V12H22V14H21V10H18V11H16V9H14V10H9V14H7V10Z'
+ ];
+ const shadow=path('M4 33H8V32H22V33H26V35H22V36H8V35H4Z','#482c335e');
+ function foot(px,name){
+  return group(name,rect(px,27,6,7,sole)+rect(px+1,28,4,4,'#465071')+
+   rect(px,32,6,2,sole)+rect(px+1,32,3,1,index===0?'#ad7248':paper));
+ }
+ const legs=foot(9,'footA')+foot(16,'footB');
+ let back='';
+ if(index===1||index===3)back=path('M5 10H25V20H26V25H21V23H7V25H4V19H5Z',hair)+rect(6,16,2,6,shine);
+ if(index===4)back=path('M19 5H24V6H27V10H28V17H26V21H23V16H22V10H19Z',hair)+rect(25,9,2,7,shine)+rect(22,6,2,4,coat);
+ const torso=path('M10 19H20V20H23V23H22V29H8V23H7V20H10Z',ink)+
+  rect(9,21,12,7,shade)+rect(10,21,9,6,coat)+rect(12,19,6,3,tan)+rect(13,20,4,2,skin)+rect(10,27,10,1,shade);
+ const trim=[
+  path('M11 20H13V21H17V20H19V23H17V25H16V27H14V25H13V23H11Z',paper)+rect(14,22,2,5,'#c14338')+rect(19,24,2,1,paper),
+  rect(12,21,6,2,paper)+rect(14,22,2,5,'#f8dd81')+rect(10,25,10,1,shade),
+  rect(11,21,2,4,paper)+rect(17,21,2,4,paper)+rect(12,26,6,1,shade),
+  rect(10,22,10,1,'#eccedb')+rect(9,25,12,1,'#eccedb')+rect(14,21,2,2,'#ffd858'),
+  rect(11,21,8,6,'#31536b')+rect(12,22,1,1,'#f7c95b')+rect(17,22,1,1,'#f7c95b'),
+  rect(13,22,4,5,paper)+rect(14,22,2,4,shade)+rect(18,24,2,1,ink)
+ ][index];
+ const face=path('M9 6H21V9H23V13H25V17H22V19H19V21H11V19H8V17H5V13H7V9H9Z',ink)+
+  rect(6,14,18,2,tan)+rect(8,8,14,9,tan)+rect(9,8,12,10,skin)+rect(11,18,8,2,tan)+
+  rect(11,17,7,2,skin)+rect(9,15,2,1,'#ed856b')+rect(19,15,2,1,'#ed856b');
+ let hairstyle=path(hairShapes[index],hair)+rect(10,5,5,1,shine)+rect(8,6,3,1,shine)+rect(19,5,2,2,shine);
+ if(index===0)hairstyle+=rect(7,10,2,3,'#aba5a2')+rect(21,10,2,3,'#aba5a2')+path('M9 16H11V18H19V16H21V19H19V21H11V19H9Z',hair);
+ if(index===1)hairstyle+=rect(19,7,4,2,'#ffd575')+rect(20,6,2,1,paper);
+ if(index===2)hairstyle+=path('M5 12V7H6V5H8V3H11V2H19V3H22V5H24V8H25V13H23V9H22V6H20V5H10V6H8V9H7V12Z','#252f55')+rect(5,11,3,5,coat)+rect(22,11,3,5,coat);
+ if(index===3)hairstyle+=path('M6 7V5H9V3H21V5H23V7H21V6H20V5H10V6H8V7Z','#f6c95f')+rect(7,16,2,2,paper)+rect(21,16,2,2,paper);
+ if(index===4)hairstyle+=rect(12,4,5,2,'#f3aa66')+rect(8,8,3,1,shine);
+ if(index===5)hairstyle+=path('M5 10V6H7V4H10V2H20V4H23V6H25V10Z','#147a75')+rect(5,8,20,2,'#154958')+rect(8,5,12,1,'#42bda0')+rect(18,7,4,3,'#f6cd71');
+ const glasses=index===0||index===3||index===5?
+  path('M7 12H23V15H22V16H17V15H16V13H14V15H13V16H8V15H7ZM9 13V15H13V13ZM17 13V15H21V13Z','#373043'):'';
+ const eyes=group('eyes',rect(11,12,2,3,ink)+rect(17,12,2,3,ink)+rect(11,12,1,1,paper)+rect(17,12,1,1,paper));
+ const smile=rect(14,17,3,1,index===0?paper:'#9e4b47');
+ function arm(px,py,name){
+  return group(name,rect(px,py,5,7,ink)+rect(px+1,py,3,4,shade)+rect(px+1,py,2,3,coat)+rect(px+1,py+4,3,2,skin));
+ }
+ const notebook=rect(9,22,13,7,ink)+rect(10,22,11,6,paper)+rect(14,21,3,2,'#769198')+rect(11,24,8,1,'#7399b1')+rect(11,26,6,1,'#7399b1');
+ const laptop=rect(8,22,14,7,'#27334a')+rect(9,23,12,5,'#536378')+rect(14,24,2,2,'#9fe6cb')+rect(7,28,16,1,'#9caec6');
+ const work=group('workTools',arm(6,21,'leftHand')+arm(19,21,'rightHand')+([0,3,4].includes(index)?notebook:laptop)+
+  group('rightHand',rect(19,25,3,2,skin)+(index===4||index===0?rect(19,22,1,5,'#c03d44'):'')));
+ const walk=group('walkTools',arm(5,21,'swingA')+arm(20,21,'swingB'));
+ const coffee=group('coffeeTools',arm(6,21,'')+group('cup',arm(19,20,'')+rect(20,21,4,4,paper)+rect(21,22,2,2,hair)+rect(15,20,6,6,paper)+rect(16,20,4,1,'#70402b')+rect(16,24,4,1,'#3b9d9b')+group('steam',rect(16,17,1,2,'#fffefa')+rect(18,16,1,2,'#fffefa'))));
+ return '<svg class="sprite" aria-hidden="true" viewBox="0 0 30 36" shape-rendering="crispEdges">'+shadow+legs+group('breathe',back+torso+trim+face+hairstyle+eyes+glasses+smile+work+coffee+walk)+'</svg>';
+}
+const pixelOffice=el('#pixelOffice'),pauseOffice=el('#pauseOffice');
+const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let stopped=lowMotion.matches,roomFrame=0,lastFrame=0,roomTime=0,returnTarget=null;
+function chooseMember(role,target){
+ const panel=el('#'+role).closest('.role');
+ returnTarget=target;
+ for(const item of document.querySelectorAll('#roles .role'))item.classList.toggle('selectedRole',item===panel);
+ panel.focus({preventScroll:true});
+ panel.scrollIntoView({block:'center',behavior:'instant'});
+}
+el('#returnOffice').onclick=()=>{
+ const target=returnTarget||el('.worker');
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+};
+const crew=staff.map(([name,role,x,y,status],i)=>{
+ const button=node('button'),portrait=node('button'),label=node('span',name),speech=node('span',status);
+ const art=pixelPerson(i);
+ const title=roles.get(role)[0];
+ for(const target of [button,portrait]){
+  target.type='button';
+  target.dataset.role=role;
+  target.setAttribute('aria-label',name+' · '+title+' görevlerini aç');
+  target.setAttribute('aria-controls',role);
+  target.innerHTML=art;
+  target.onclick=()=>chooseMember(role,target);
+ }
+ label.className='nameTag';
+ speech.className='speech';
+ button.append(label,speech);
+ button.className='worker';
+ button.style.setProperty('--offset',(-i*.37)+'s');
+ button.title=name+' · '+title;
+ el('.roomStage').append(button);
+ const caption=node('span',name);
+ caption.append(node('small',title));
+ portrait.append(caption);
+ el('#roleLinks').append(portrait);
+ return {button,speech,x,y,status};
+});
+// Tek seferde bir karakter koridorda yürür. Güzergâhlar masaların arasından geçer.
+const trips=[
+ [5,[[838,222],[838,270],[687,270],[687,443],[743,443]],'Hata arıyor'],
+ [1,[[396,210],[396,268],[492,268],[492,467],[269,467],[269,402]],'Not alıyor'],
+ [2,[[600,210],[600,267],[714,267],[716,224]],'Kahve içiyor'],
+ [4,[[600,408],[600,476],[687,476],[687,263],[716,263],[716,223]],'Kahve içiyor'],
+ [3,[[396,408],[396,478],[262,478],[262,428]],'Rapor okuyor'],
+ [0,[[156,210],[156,267],[258,267],[258,405]],'Toplantıda']
+].map(([member,points,status])=>{
+ let length=0;
+ const route=points.map(([x,y],i)=>{
+  if(i)length+=Math.hypot(x-points[i-1][0],y-points[i-1][1]);
+  return {x,y,length};
+ });
+ const walk=length/88;
+ return {member,route,walk,status,duration:walk*2+5.5};
+});
+const tourLength=trips.reduce((sum,t)=>sum+t.duration,0);
+let livePhase='';
+const liveWorker={planning:[0,'Planlıyor'],developing:[1,'Geliştiriyor'],testing:[3,'Test ediyor']};
+function showLivePhase(phase){
+ if(livePhase===phase)return;
+ livePhase=phase;
+ crew.forEach(({button},i)=>{
+  const active=liveWorker[phase]?.[0]===i;
+  button.dataset.live=el('#roleLinks').children[i].dataset.live=String(active);
+ });
+ drawRoom(roomTime);
+}
+function positionMember(index,x,y,action,text,face=1){
+ const {button,speech}=crew[index];
+ const left=(Math.round(x)/9.6)+'%',top=(Math.round(y)/5.4)+'%';
+ if(button.style.left!==left)button.style.left=left;
+ if(button.style.top!==top)button.style.top=top;
+ button.style.setProperty('--face',face);
+ if(button.dataset.action!==action)button.dataset.action=action;
+ if(speech.textContent!==text)speech.textContent=text;
+}
+function drawRoom(time){
+ if(liveWorker[livePhase]){
+  const [active,caption]=liveWorker[livePhase];
+  crew.forEach(({x,y},i)=>positionMember(i,x,y,i===5?'coffee':'work',i===active?caption:'Bekliyor'));
+  return;
+ }
+ let elapsed=time%tourLength;
+ const trip=trips.find(t=>{
+  if(elapsed<t.duration)return true;
+  elapsed-=t.duration;return false;
+ });
+ const {member,route,walk,status}=trip;
+ crew.forEach(({x,y,status},i)=>{
+  if(i!==member)positionMember(i,x,y,i===5?'coffee':'work',status);
+ });
+ if(elapsed<1.5){
+  const {x,y,status}=crew[member];
+  positionMember(member,x,y,member===5?'coffee':'work',status);
+  return;
+ }
+ const t=elapsed-1.5;
+ if(t>=walk&&t<=walk+4){
+  const last=route[route.length-1];
+  positionMember(member,last.x,last.y,status==='Kahve içiyor'?'coffee':'work',status);
+  return;
+ }
+ const reverse=t>walk,progress=(reverse?2*walk+4-t:t)*88;
+ let i=1;
+ while(i<route.length-1&&progress>route[i].length)i++;
+ const a=route[i-1],b=route[i],r=(progress-a.length)/(b.length-a.length);
+ positionMember(member,a.x+(b.x-a.x)*r,a.y+(b.y-a.y)*r,'walk','Yürüyor',(b.x<a.x?-1:1)*(reverse?-1:1));
+}
+function stepRoom(now){
+ if(stopped||pixelOffice.hidden)return;
+ if(!lastFrame)lastFrame=now;
+ if(now-lastFrame>=65){
+  if(!el('.worker[data-action="walk"]:is(:hover,:focus-visible)'))roomTime+=Math.min(150,now-lastFrame)/1000;
+  drawRoom(roomTime);
+  lastFrame=now;
+ }
+ roomFrame=requestAnimationFrame(stepRoom);
+}
+function toggleRoom(active){
+ cancelAnimationFrame(roomFrame);
+ el('main').classList.toggle('officeMode',active);
+ pixelOffice.hidden=pauseOffice.hidden=!active;
+ pixelOffice.classList.toggle('paused',stopped);
+ pauseOffice.setAttribute('aria-pressed',String(stopped));
+ pauseOffice.textContent=stopped?'Hareketi başlat':'Hareketi durdur';
+ if(!active)return;
+ drawRoom(roomTime);
+ lastFrame=0;
+ if(!stopped)roomFrame=requestAnimationFrame(stepRoom);
+}
+pauseOffice.onclick=()=>{stopped=!stopped;toggleRoom(true)};
+lowMotion.addEventListener('change',event=>{
+ stopped=event.matches;
+ if(stopped)roomTime=0;
+ toggleRoom(!pixelOffice.hidden);
+});
+// Yalnızca kullanıcının seçtiği bağlantı klasörü üzerinden haberleş.
+(()=>{
+ const phases=new Map(Object.entries({ready:'Bağlandı',planning:'Ahmet plan hazırlıyor',waiting:'Plan onayını bekliyor',developing:'Elif geliştiriyor',testing:'Zeynep test ediyor',done:'Test geçti',failed:'İş tamamlanamadı',cancelled:'Plan iptal edildi'}));
+ const terminal=new Set(['ready','done','failed','cancelled']);
+ const form=el('#bossForm'),order=el('#bossOrder'),consent=el('#bossConsent'),connect=el('#bossConnect');
+ let directory=null,current=null,pending=null,writing=false,reading=false,notice='',serial=0;
+ function display(){
+  const linked=!!directory&&!!current,phase=current?.phase;
+  const busy=writing||!!pending;
+  const status=busy?'Yanıt bekleniyor':linked?phases.get(phase):'Bağlı değil';
+  el('#bossStatus').textContent=status;
+  el('#bossStage').textContent=linked?'Codex · '+status:'';
+  el('#bossGuide').hidden=linked;
+  el('#bossNotice').textContent=notice||current?.message||'';
+  el('#bossNotice').hidden=!el('#bossNotice').textContent;
+  connect.disabled=busy;
+  connect.textContent=linked?'Yeniden bağla':'Klasörü bağla';
+  form.hidden=linked&&!terminal.has(phase);
+  order.disabled=consent.disabled=busy;
+  el('#bossSend').disabled=!linked||busy||!terminal.has(phase)||!consent.checked||!order.value.trim();
+  el('#bossResults').hidden=!linked||phase==='ready';
+  el('#bossDecision').hidden=busy||phase!=='waiting'||!current.plan?.trim()||!current.order;
+  for(const [id,key] of Object.entries({Request:'order',Plan:'plan',Development:'development',Test:'test',Folder:'folder'})){
+   const field=el('#boss'+id),value=current?.[key]||'';
+   if(field.textContent!==value)field.textContent=value;
+   field.parentElement.hidden=!value;
+  }
+  showLivePhase(linked?phase:'');
+ }
+ async function readStatus(dir){
+  const file=await (await dir.getFileHandle('status.json')).getFile();
+  if(file.size>4*1024*1024)throw Error();
+  const s=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  if(!phases.has(s.phase)||(s.phase!=='ready'&&!/^[a-f0-9]{32}$/.test(s.id)))throw Error();
+  for(const key of ['order','plan','development','test','folder','message'])if(s[key]!=null&&typeof s[key]!=='string')throw Error();
+  const stamp=Date.parse(s.heartbeat);
+  if(!Number.isFinite(stamp)||Math.abs(Date.now()-stamp)>20000)throw Error();
+  return s;
+ }
+ function disconnect(reason){
+  serial++;directory=current=pending=null;
+  consent.checked=false;
+  notice=reason;display();
+ }
+ async function poll(){
+  if(!directory||reading||writing)return;
+  reading=true;
+  const version=serial;
+  try{
+   let s;
+   try{s=await readStatus(directory)}
+   catch{await new Promise(r=>setTimeout(r,250));if(version!==serial)return;s=await readStatus(directory)}
+   if(version!==serial)return;
+   if(pending){
+    if(s.id!==pending.id||(pending.action!=='plan'&&s.phase===pending.previous)){
+     if(Date.now()-pending.start>20000)disconnect('Yanıt alınamadı. Ofisi-Baslat.cmd penceresini kontrol et ve yeniden bağlan. Emri tekrarlamadan önce durumunu kontrol et.');
+     return;
+    }
+    if(pending.action==='plan'){order.value='';consent.checked=false}
+    pending=null;
+   }
+   if(!current||s.phase!==current.phase||s.id!==current.id||s.message!==current.message||s.plan!==current.plan||notice){
+    current=s;notice='';display();
+   }
+  }catch{if(version===serial)disconnect('Bağlantı kesildi. Ofisi-Baslat.cmd açıkken klasörü yeniden bağla.')}
+  finally{reading=false}
+ }
+ el('#bossJump').onclick=()=>{
+  el('#bossDesk').scrollIntoView({block:'start'});
+  (current?.phase==='waiting'?el('#bossApprove'):directory&&!form.hidden?order:connect).focus({preventScroll:true});
+ };
+ connect.onclick=async()=>{
+  if(!window.showDirectoryPicker){notice='Bağlantı için masaüstü Chrome veya Edge kullan.';display();return}
+  try{
+   const dir=await window.showDirectoryPicker({mode:'readwrite',id:'kiyi-office'});
+   if(dir.name.toLowerCase()!=='kiyibaglanti'){notice='Yalnızca KiyiBaglanti klasörünü seç.';display();return}
+   const s=await readStatus(dir);
+   serial++;directory=dir;current=s;pending=null;notice='';consent.checked=false;display();
+  }catch(err){
+   if(err.name!=='AbortError')disconnect('Bağlanılamadı. Ofisi-Baslat.cmd dosyasını aç ve KiyiBaglanti klasörüne okuma ve yazma izni ver.');
+  }
+ };
+ async function send(action){
+  if(!directory||!current||writing||pending)return;
+  const plan=action==='plan';
+  if(plan?(!terminal.has(current.phase)||!consent.checked||!order.value.trim()):(current.phase!=='waiting'||!current.plan?.trim()||!current.order))return;
+  const id=plan?Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join(''):current.id;
+  const command={id,action,order:plan?order.value.trim():current.order};
+  writing=true;serial++;notice='';display();
+  try{
+   const s=await readStatus(directory);
+   if(current.id!==s.id||current.phase!==s.phase||current.plan!==s.plan||current.order!==s.order){
+    current=s;notice='Durum değişti. Güncel bilgileri inceleyip tekrar dene.';return;
+   }
+   const request=await directory.getFileHandle('request.json',{create:true});
+   const out=await request.createWritable();
+   await out.write(JSON.stringify(command));
+   await out.close();
+   pending={id,action,previous:current.phase,start:Date.now()};
+  }catch{disconnect('İstek doğrulanamadı. Klasörü yeniden bağlayıp iş durumunu kontrol et.')}
+  finally{writing=false;display()}
+ }
+ form.onsubmit=e=>{e.preventDefault();send('plan')};
+ order.oninput=()=>{consent.checked=false;display()};
+ consent.onchange=display;
+ el('#bossApprove').onclick=()=>send('approve');
+ el('#bossCancel').onclick=()=>send('cancel');
+ display();
+ setInterval(poll,1000);
+})();
 function render(event){
  const [id,name,,desc,phase,description]=pages.find(p=>p[0]===location.hash.slice(1))||pages[0];
  document.title=name+' · Kıyı';
@@ -513,10 +1665,20 @@ function render(event){
   else a.removeAttribute('aria-current');
  }
  el('#home').hidden=!!desc;
+ if(desc&&(pendingBackup||fileInput.value))resetRestore('');
  el('#info').hidden=!desc;
  el('#desktop').hidden=id!=='masaustu';
+ el('#officeView').hidden=id!=='sanal-ofis';
+ el('#assistantView').hidden=id!=='asistan';
+ if(id!=='asistan'){
+  if(proposal)clearProposal();
+  if(pendingCity)clearConsent();
+ }
+ if(id==='asistan')drawAssistant();
+ if(id==='sanal-ofis')drawOffice();
+ toggleRoom(id==='sanal-ofis');
  if(desc){
-  el('#eyebrow').textContent=phase?'Yakında · '+phase:'Windows · Yerel kısayollar';
+  el('#eyebrow').textContent=phase?'Yakında · '+phase:id==='asistan'?'Soru ve özet':id==='sanal-ofis'?'Yerel görev atamaları':'Windows · Yerel kısayollar';
   el('h1').textContent=name;
   el('#info h2').textContent=desc;
   el('#info p').textContent=description;
