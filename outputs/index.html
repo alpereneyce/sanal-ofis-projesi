@@ -60,6 +60,99 @@ nav a{flex-direction:column;font-size:12px;gap:4px;border-radius:14px;white-spac
 .tile{padding:12px}h3{margin:0 0 3px;font-size:18px}p{font-size:14px}
 h2{font-size:28px;margin:24px 0 14px}footer{margin-top:26px;flex-wrap:wrap;gap:10px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid #869994;border-radius:24px;padding:10px 17px;font-weight:600}
+button:hover{background:#e5eee8}
+#profile{display:flex;align-items:center;gap:8px;font-size:14px}
+dialog{background:#fffefa;color:inherit;border:none;border-radius:22px;width:min(440px,92%);padding:28px}
+dialog::backdrop{background:#0c25258c}
+dialog h2{margin:0 0 18px}
+#name{display:block;background:transparent;border:1px solid #869994;border-radius:10px;padding:10px;width:100%;margin:7px 0 16px}
+fieldset{margin:0 0 12px;padding:0;border:0;display:flex;gap:12px}
+fieldset label{display:flex;gap:8px;align-items:center;padding:10px 15px;border:1px solid #869994;border-radius:10px;flex:1;cursor:pointer}
+fieldset label:has(:checked){background:#e0f1e8;border-color:#174c49}
+input[type=radio]{margin:0;accent-color:#174c49;width:17px;height:17px}
+legend{padding:0;margin-bottom:7px}
+form p{font-size:14px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+#save{background:#174c49;color:white;border-color:transparent}
+:is(input,button):focus-visible{outline:3px solid #cf591c;outline-offset:3px}
+#notice:not(:empty){padding:12px 16px;margin-top:18px;border-radius:10px;background:#deeee4;color:#143b32}
+#notice.warning:not(:empty){background:#ffe4c4;color:#612b00}
+h1{overflow-wrap:anywhere}
+#personal{display:block;font:600 clamp(22px,3vw,34px)/1.3 'Segoe UI',sans-serif;letter-spacing:0;max-width:54%}
+.hero:has(#personal):before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fae7c9 0%,#fae7c9df 45%,transparent 72%);z-index:-1}
+.hero:has(#personal) .art{z-index:-2}
+html[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#102224;color:#f3f4ea}
+[data-theme=dark] :is(header,.card,.detail,dialog){background:#193133;border-color:#375155}
+[data-theme=dark] :is(p,footer,.back){color:#c3d9d6;border-color:#375155}
+[data-theme=dark] :is(nav a:hover,button:hover,fieldset label:has(:checked)){background:#315354;border-color:#78b5aa}
+[data-theme=dark] :is(nav a[aria-current],#save){background:#a9dfce;color:#102224}
+[data-theme=dark] .tile{color:#152f30}
+[data-theme=dark] .hero{background:#293b51}
+[data-theme=dark] .hero:has(#personal):before{background:linear-gradient(90deg,#293b51 0%,#293b51ef 45%,transparent 72%)}
+[data-theme=dark] .art{filter:brightness(.63) hue-rotate(15deg)}
+[data-theme=dark] :focus-visible{outline-color:#ffb673}
+@media(max-width:700px){
+#personal{max-width:none}
+.hero:has(#personal){padding-bottom:135px}
+.hero:has(#personal) .art{height:145px}
+.hero:has(#personal):before{background:linear-gradient(0deg,transparent 115px,#fae7c9 145px)}
+[data-theme=dark] .hero:has(#personal):before{background:linear-gradient(0deg,transparent 115px,#293b51 145px)}
+dialog{padding:21px}}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;align-items:start}
+.board h2{margin:0 0 18px;font-size:29px}
+.board .detail{padding:23px}
+.board :is(textarea,input[type=text]){display:block;width:100%;min-width:0;border:1px solid #869994;background:transparent;color:inherit;border-radius:12px;font:inherit;padding:11px 13px}
+.board textarea{resize:vertical;min-height:74px}
+.board textarea:focus-visible{outline:3px solid #cf591c;outline-offset:3px}
+.board :is(input,textarea)::placeholder{color:inherit;opacity:.74}
+.board .actions{margin-top:10px;flex-wrap:wrap}
+.board button{font-size:14px;white-space:nowrap}
+.board button[type=submit]{background:#174c49;color:white;border:0}
+[data-theme=dark] .board button[type=submit]{background:#a9dfce;color:#102224}
+#taskForm{display:flex;gap:10px}
+.board ul{padding:0;list-style:none;margin:16px 0 0}
+.board li{display:flex;align-items:flex-start;gap:12px;border-top:1px solid #94a49e66;padding:14px 0;justify-content:space-between;overflow-wrap:anywhere}
+.board li:last-child{padding-bottom:0}
+.board li span{white-space:pre-wrap;min-width:0}
+.board .edit{border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 6px}
+.board li label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;width:100%}
+.board input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#267561;margin:3px 0}
+.board input:checked+span{text-decoration:line-through;opacity:.73}
+.empty{font-size:14px;margin-top:12px}
+.board ul:not(:empty)+.empty{display:none}
+#boardError:not(:empty){background:#ffe4c4;color:#612b00;padding:12px 16px;border-radius:10px;margin-top:18px}
+@media(max-width:700px){.board{grid-template-columns:1fr;gap:12px}.board .detail{padding:18px}}
+@media(max-width:400px){#taskForm{flex-direction:column}}
+.agenda{grid-column:1/-1}
+.dates,#eventForm,.schedule{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.dates button{padding:10px 14px}
+.board input[type=date]{max-width:100%;min-width:0;border:1px solid #869994;background:transparent;border-radius:10px;padding:9px;color:inherit}
+.schedule{margin-top:12px;font-size:14px}
+#taskForm{display:grid;grid-template-columns:1fr auto;align-items:end}
+#taskText{grid-column:1/-1}
+#taskForm label{font-size:14px;min-width:0}
+#taskDate{display:block;margin-top:5px;font-size:16px;width:100%}
+#tasks h3,.agenda h3{font-size:18px}
+#tasks li{flex-wrap:wrap;align-items:center}
+#tasks li label{flex:1 1 150px}
+#tasks .due{font-size:14px}
+.dayGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+#eventText{flex:1 1 145px}
+#summary{margin-top:15px;font-weight:600}
+#dayTasks li::before{content:'○';font-weight:bold}
+#dayTasks li.done::before{content:'✓'}
+#dayTasks li{justify-content:flex-start}
+#dayTasks li.done span{text-decoration:line-through}
+.agenda h3{margin-bottom:12px}
+@media(max-width:700px){.dayGrid{grid-template-columns:1fr;gap:0}}
+@media(max-width:420px){#taskForm{grid-template-columns:1fr}.dates button{padding:9px 12px}}
+#desktop{margin-top:18px;overflow-wrap:anywhere}
+#desktop li{padding:5px 0}
+#folder{display:inline-block;background:#174c49;color:white;padding:12px 20px;border-radius:28px;font-weight:600}
+[data-theme=dark] #folder{background:#a9dfce;color:#102224}
 </style>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs>
@@ -71,9 +164,24 @@ h2{font-size:28px;margin:24px 0 14px}footer{margin-top:26px;flex-wrap:wrap;gap:1
 </defs></svg>
 <header><div class="wrap">
 <a class="brand" href="#panel" aria-label="Kıyı ana sayfa"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#174c49"/><circle cx="23" cy="13" r="6" fill="#ffb673"/><path d="M5 22Q12 16 19 22T33 22M5 28Q12 22 19 28T33 28" stroke="#fffefa" stroke-width="2" fill="none"/></svg>Kıyı</a>
-<nav aria-label="Ana menü"></nav><span class="status">Yerel mod</span>
+<nav aria-label="Ana menü"></nav>
+<button id="profile" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Profil</button>
 </div></header>
+<dialog aria-labelledby="settings">
+<form>
+<h2 id="settings">Profil ve tema</h2>
+<label for="name">Adın</label>
+<input id="name" maxlength="40" placeholder="İsteğe bağlı" autocomplete="off" autofocus>
+<fieldset><legend>Tema</legend>
+<label><input name="theme" type="radio" id="light" value="light" checked>Açık</label>
+<label><input name="theme" type="radio" id="dark" value="dark">Koyu</label>
+</fieldset>
+<p>Ayarların yalnızca bu tarayıcıda saklanır. Adını gizlemek için alanı boş bırakabilirsin.</p>
+<div class="actions"><button type="button" id="cancel">Vazgeç</button><button id="save" type="submit">Kaydet</button></div>
+</form>
+</dialog>
 <div class="wrap">
+<div id="notice" role="status"></div>
 <main>
 <section class="hero">
 <svg class="art" viewBox="0 0 1120 340" preserveAspectRatio="none" aria-hidden="true">
@@ -91,15 +199,76 @@ h2{font-size:28px;margin:24px 0 14px}footer{margin-top:26px;flex-wrap:wrap;gap:1
 <h1 tabindex="-1"></h1>
 <time></time>
 </section>
-<section id="home"><h2>Çalışma alanların</h2><div class="cards"></div></section>
-<section id="info" hidden><h2></h2><div class="detail"><p></p><a class="back" href="#panel">Panele dön</a></div></section>
+<section id="home">
+<div id="boardError" role="alert"></div>
+<div class="board">
+<section class="detail">
+<h2>Notların</h2>
+<form id="noteForm">
+<textarea id="noteText" aria-label="Not metni" placeholder="Aklında ne var?" rows="2" required maxlength="10000"></textarea>
+<div class="actions"><button type="button" id="cancelNote" hidden>Vazgeç</button><button type="submit" id="saveNote">Not ekle</button></div>
+</form>
+<ul id="notes" aria-label="Kayıtlı notlar"></ul><p class="empty">Henüz not eklemedin.</p>
+</section>
+<section class="detail">
+<h2>Görevlerin</h2>
+<form id="taskForm">
+<input id="taskText" type="text" aria-label="Yeni görev" placeholder="Yeni görev" required maxlength="500">
+<label>Tarih (isteğe bağlı)<input id="taskDate" type="date" min="0001-01-01" max="9999-12-31"></label>
+<button type="submit" id="addTask">Görev ekle</button>
+</form>
+<div id="tasks">
+<h3>Tarihli görevler</h3>
+<ul id="dated" aria-label="Tarihli görevler"></ul><p class="empty">Tarihli görev yok.</p>
+<h3>Tarihsiz görevler</h3>
+<ul id="undated" aria-label="Tarihsiz görevler"></ul><p class="empty">Tarihsiz görev yok.</p>
+</div>
+</section>
+<section class="detail agenda">
+<h2>Takvim ve günlük özet</h2>
+<div class="dates">
+<button type="button" id="prevDay" aria-label="Önceki gün">←</button>
+<input id="day" type="date" aria-label="Seçilen gün" min="0001-01-01" max="9999-12-31" required>
+<button type="button" id="nextDay" aria-label="Sonraki gün">→</button>
+<button type="button" id="today">Bugün</button>
+</div>
+<p id="summary" role="status"></p>
+<div class="dayGrid">
+<div>
+<h3>Etkinlikler</h3>
+<form id="eventForm">
+<input type="text" id="eventText" aria-label="Yeni etkinlik" placeholder="Seçilen güne etkinlik yaz" maxlength="500" required>
+<button type="submit" id="addEvent">Etkinlik ekle</button>
+</form>
+<ul id="events" aria-label="Günün etkinlikleri"></ul><p class="empty">Bu gün için etkinlik yok.</p>
+</div>
+<div>
+<h3>Günün görevleri</h3>
+<ul id="dayTasks" aria-label="Günün görevleri"></ul><p class="empty">Bu güne atanmış görev yok.</p>
+</div>
+</div>
+</section>
+</div>
+<h2>Çalışma alanların</h2><div class="cards"></div>
+</section>
+<section id="info" hidden><h2></h2><div class="detail"><p></p>
+<div id="desktop" hidden>
+<a id="folder" href="./" target="_blank" rel="noopener">Yerel klasörü görüntüle ↗</a>
+<ol>
+<li>Windows Dosya Gezgini’nde <strong>index.html</strong> dosyasının bulunduğu <strong>outputs</strong> klasörünü aç. <strong>Kiyi.exe</strong> dosyasına çift tıkla. Tarayıcıdaki klasör bağlantısı yalnızca dosyaları listeler.</li>
+<li><strong>Dosya ekle</strong> ile yerel bir belge veya medya dosyası, <strong>Uygulama ekle</strong> ile güvendiğin bir Windows programı (.exe) seç.</li>
+<li>Listeden kısayolu seç, tam yolu kontrol et ve <strong>Aç</strong> düğmesine bas. Kısayola çift tıklayarak da açabilirsin.</li>
+</ol>
+<p>Dosya yolları Kiyi.exe’nin yanındaki <strong>kisayollar.txt</strong> dosyasında saklanır. Bu dosya kişisel bilgiler içerebilir. Ağ sürücüleri ve bağlantılı klasörler desteklenmez.</p>
+</div>
+<a class="back" href="#panel">Panele dön</a></div></section>
 </main>
 <footer><span>Kıyı · Kişisel merkez</span><span>Çevrimdışı kullanım</span></footer>
 </div>
 <script>
 const pages=[
  ['panel','Panel','grid'],
- ['masaustu','Masaüstü','screen','Dosya ve uygulama kısayolları','Faz 5','Kendi dosyalarını ve uygulamalarını seçip buraya kısayol ekleyebileceksin.'],
+ ['masaustu','Masaüstü','screen','Dosya ve uygulama kısayolları','','Windows’ta kısayollarını Kıyı Masaüstü penceresinden yönetebilirsin.'],
  ['sanal-ofis','Sanal Ofis','office','Ekip ve görev takibi','Faz 6 ve 7','Müdür, Geliştirici, Testçi ve Hata Ayıklayıcıya görev atayabilecek ve işlerin durumunu canlı takip edebileceksin.'],
  ['asistan','Asistan','star','Türkçe sohbet ve not özetleri','Faz 8 ve 9','Asistana soru sorabilecek, notlarını özetletebilecek ve onayınla görev ekletebileceksin.']
 ];
@@ -109,13 +278,231 @@ for(const [id,name,symbol,desc] of pages){
  el('nav').insertAdjacentHTML('beforeend','<a href="#'+id+'">'+icon(symbol)+name+'</a>');
  if(desc) el('.cards').insertAdjacentHTML('beforeend','<a class="card" href="#'+id+'"><div class="row"><span class="tile">'+icon(symbol)+'</span>'+icon('arrow')+'</div><h3>'+name+'</h3><p>'+desc+'</p></a>');
 }
+const storageKey='kiyi.profile.v1';
+let profile={name:'',theme:'light'},timer;
+function notice(text,warning=false){
+ clearTimeout(timer);
+ el('#notice').classList.toggle('warning',warning);
+ el('#notice').textContent=text;
+ if(!warning)timer=setTimeout(()=>el('#notice').textContent='',3500);
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey));
+ if(saved!==null){
+  if(typeof saved.name!=='string'||!['light','dark'].includes(saved.theme))throw Error();
+  profile={name:saved.name.trim().slice(0,40),theme:saved.theme};
+ }
+}catch{notice('Ayarların okunamadı. Varsayılan görünüm açıldı.',true)}
+document.documentElement.dataset.theme=profile.theme;
+const dialog=el('dialog');
+el('#profile').onclick=()=>{
+ el('#name').value=profile.name;
+ el('#'+profile.theme).checked=true;
+ dialog.showModal();
+};
+el('#cancel').onclick=()=>dialog.close();
+el('form').onsubmit=event=>{
+ event.preventDefault();
+ profile={name:el('#name').value.trim(),theme:el('input[name=theme]:checked').value};
+ document.documentElement.dataset.theme=profile.theme;
+ dialog.close();
+ clock();
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(profile));
+  notice('Profil ve tema kaydedildi.');
+ }catch{notice('Ayarların kaydedilemedi. Değişiklikler yalnızca bu sayfa açıkken geçerli.',true)}
+};
+const boardKey='kiyi.board.v1';
+let board={notes:[],tasks:[],events:[]},editing=-1,original=null,unreadable=false;
+function validDay(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value.startsWith('0000'))return false;
+ const date=new Date(value+'T00:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+}
+function boardError(message){
+ el('#boardError').textContent=message;
+}
+try{
+ original=localStorage.getItem(boardKey);
+ if(original!==null){
+  const data=JSON.parse(original);
+  if(!Array.isArray(data.notes)||!data.notes.every(n=>typeof n==='string')||
+     !Array.isArray(data.tasks)||!data.tasks.every(t=>t&&typeof t.text==='string'&&typeof t.done==='boolean'))throw Error();
+  if(data.events===undefined)data.events=[];
+  if(!Array.isArray(data.events)||!data.events.every(e=>e&&validDay(e.date)&&typeof e.text==='string')||
+   !data.tasks.every(t=>t.date===undefined||t.date===''||validDay(t.date)))throw Error();
+  board=data;
+ }
+}catch{
+ unreadable=true;
+ boardError('Not ve görev kayıtları okunamadı. Kayıtları korumak için yeni değişiklikler kaydedilmeyecek.');
+}
+function saveBoard(next){
+ try{
+  if(unreadable)throw Error();
+  if(localStorage.getItem(boardKey)!==original){
+   boardError('Başka bir pencerede değişiklik yapıldı. Yazdığın metni kopyalayıp sayfayı yenile.');
+   return false;
+  }
+  const value=JSON.stringify(next);
+  localStorage.setItem(boardKey,value);
+  original=value;
+  board=next;
+  boardError('');
+  return true;
+ }catch{
+  boardError('Değişiklik kaydedilemedi. Tarayıcının yerel depolama iznini ve boş alanını kontrol et.');
+  return false;
+ }
+}
+function node(tag,text){
+ const child=document.createElement(tag);
+ if(text!==undefined)child.textContent=text;
+ return child;
+}
+function editNote(index){
+ editing=index;
+ el('#noteText').value=board.notes[index]??'';
+ el('#noteText').setCustomValidity('');
+ el('#saveNote').textContent=index<0?'Not ekle':'Değişikliği kaydet';
+ el('#cancelNote').hidden=index<0;
+ el('#noteText').focus();
+}
+function drawNotes(){
+ el('#notes').replaceChildren();
+ board.notes.forEach((text,index)=>{
+  const item=node('li'),edit=node('button','Düzenle');
+  edit.type='button';
+  edit.className='edit';
+  edit.onclick=()=>{
+   const draft=el('#noteText').value;
+   if(index===editing){el('#noteText').focus();return}
+   if(draft!==(board.notes[editing]??'')&&!confirm('Kaydedilmemiş metinden vazgeçip bu notu açmak istiyor musun?'))return;
+   editNote(index);
+  };
+  item.append(node('span',text),edit);
+  el('#notes').append(item);
+ });
+}
+const day=el('#day');
+function today(){
+ const now=new Date();
+ return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+day.value=today();
+function drawDay(){
+ if(!validDay(day.value))day.value=today();
+ const events=board.events.filter(e=>e.date===day.value);
+ const tasks=board.tasks.filter(t=>t.date===day.value);
+ const formatted=day.valueAsDate.toLocaleDateString('tr-TR',{dateStyle:'full',timeZone:'UTC'});
+ el('#summary').textContent=formatted+' · '+events.length+' etkinlik · '+tasks.length+' görev · '+tasks.filter(t=>t.done).length+' tamamlandı';
+ el('#events').replaceChildren();
+ el('#dayTasks').replaceChildren();
+ for(const event of events)el('#events').append(node('li',event.text));
+ for(const task of tasks){
+  const li=node('li');
+  li.classList.toggle('done',task.done);
+  li.setAttribute('aria-label',task.text+(task.done?', tamamlandı':', açık'));
+  li.append(node('span',task.text));
+  el('#dayTasks').append(li);
+ }
+ el('#prevDay').disabled=day.value===day.min;
+ el('#nextDay').disabled=day.value===day.max;
+}
+day.onchange=drawDay;
+el('#today').onclick=()=>{day.value=today();drawDay()};
+el('#prevDay').onclick=()=>{day.stepDown();drawDay()};
+el('#nextDay').onclick=()=>{day.stepUp();drawDay()};
+el('#eventForm').onsubmit=event=>{
+ event.preventDefault();
+ const field=el('#eventText'),text=field.value.trim();
+ if(!text||!day.reportValidity())return;
+ if(saveBoard({...board,events:[...board.events,{text,date:day.value}]})){
+  drawDay();
+  field.value='';
+  field.focus();
+ }
+};
+function drawTasks(){
+ el('#dated').replaceChildren();
+ el('#undated').replaceChildren();
+ board.tasks.forEach((task,index)=>{
+  const item=node('li'),label=node('label'),box=node('input');
+  box.type='checkbox';
+  box.checked=task.done;
+  box.onchange=()=>{
+   const tasks=board.tasks.slice();
+   tasks[index]={...tasks[index],done:box.checked};
+   if(!saveBoard({...board,tasks}))box.checked=board.tasks[index].done;
+   drawDay();
+  };
+  label.append(box,node('span',task.text));
+  const due=node('input');
+  due.type='date';
+  due.min=day.min;
+  due.max=day.max;
+  due.className='due';
+  due.value=task.date||'';
+  due.setAttribute('aria-label','Görev tarihi, '+task.text);
+  due.onchange=()=>{
+   if(!due.reportValidity())return;
+   const tasks=board.tasks.slice();
+   tasks[index]={...tasks[index],date:due.value};
+   if(saveBoard({...board,tasks})){
+    el(due.value?'#dated':'#undated').append(item);
+    due.focus({preventScroll:true});
+    drawDay();
+   }else due.value=board.tasks[index].date||'';
+  };
+  item.append(label,due);
+  el(task.date?'#dated':'#undated').append(item);
+ });
+ drawDay();
+}
+for(const field of [el('#noteText'),el('#taskText'),el('#eventText')]){
+ field.oninput=()=>field.setCustomValidity(field.value.trim()?'':'Lütfen bir metin yaz.');
+}
+el('#cancelNote').onclick=()=>editNote(-1);
+el('#noteForm').onsubmit=event=>{
+ event.preventDefault();
+ const text=el('#noteText').value.trim();
+ if(!text)return;
+ const notes=board.notes.slice();
+ if(editing<0)notes.unshift(text);
+ else notes[editing]=text;
+ if(saveBoard({...board,notes})){drawNotes();editNote(-1)}
+};
+el('#taskForm').onsubmit=event=>{
+ event.preventDefault();
+ const field=el('#taskText'),text=field.value.trim();
+ if(!text)return;
+ if(saveBoard({...board,tasks:[{text,done:false,date:el('#taskDate').value},...board.tasks]})){
+  drawTasks();
+  el('#taskDate').value='';
+  field.value='';
+  field.focus();
+ }
+};
+drawNotes();
+drawTasks();
 function clock(){
  const now=new Date(), hour=now.getHours();
  el('time').textContent=now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
  el('time').dateTime=now.toISOString();
  if(!el('#home').hidden){
   el('#eyebrow').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  el('h1').textContent=hour<5?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar';
+  const greeting=hour<5?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar';
+  const title=el('h1');
+  if(title.textContent!==greeting+(profile.name?', '+profile.name:'')){
+   title.textContent=greeting;
+   if(profile.name){
+    title.append(', ');
+    const personal=document.createElement('span');
+    personal.id='personal';
+    personal.textContent=profile.name;
+    title.append(personal);
+   }
+  }
  }
 }
 function render(event){
@@ -127,8 +514,9 @@ function render(event){
  }
  el('#home').hidden=!!desc;
  el('#info').hidden=!desc;
+ el('#desktop').hidden=id!=='masaustu';
  if(desc){
-  el('#eyebrow').textContent='Yakında · '+phase;
+  el('#eyebrow').textContent=phase?'Yakında · '+phase:'Windows · Yerel kısayollar';
   el('h1').textContent=name;
   el('#info h2').textContent=desc;
   el('#info p').textContent=description;
