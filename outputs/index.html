@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Panel · Kıyı</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#152f30;font:16px/1.5 'Segoe UI',sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #c55015;outline-offset:3px}
+header{border-bottom:1px solid #dedfd6;background:#fffefa}
+.wrap{width:min(1120px,91%);margin:auto}
+header .wrap,nav,.brand,.status,nav a,.row,footer{display:flex;align-items:center}
+header .wrap,.row,footer{justify-content:space-between}
+header .wrap{min-height:88px;gap:18px}
+.brand{font:bold 29px Georgia;letter-spacing:-1px;gap:10px}
+nav{gap:4px}
+nav a,.status{gap:8px;font-size:14px;font-weight:600}
+nav a{padding:12px 18px;border-radius:32px}
+nav a:hover{background:#ebefe8}
+nav a[aria-current]{color:white;background:#174c49}
+.status{font-size:13px;color:#476461}
+.status:before{content:'';width:8px;height:8px;border-radius:50%;background:#308069}
+svg{display:block}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:44px}
+.hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(#f6dfbc,#ffeed3);isolation:isolate;padding:clamp(28px,5vw,64px);min-height:322px}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.label{font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+h1{font-size:clamp(44px,5vw,72px);line-height:1.15;margin:15px 0}
+time{font-size:22px;font-variant-numeric:tabular-nums}
+h2{font-size:34px;margin:36px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fffefa;border:1px solid #dbded5;border-radius:21px;padding:26px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#59807a}
+.tile{padding:15px;border-radius:16px;background:#dceee5}
+.tile .icon{width:26px;height:26px}
+.card:nth-child(2) .tile{background:#ffe4c4}
+.card:nth-child(3) .tile{background:#e6e3f6}
+h3{font-size:21px;margin:23px 0 6px;letter-spacing:-.5px}
+p,footer{color:#536465}
+footer{margin-top:42px;border-top:1px solid #d9dcd3;padding:19px 0 32px;font-size:13px}
+.detail{background:#fffefa;border-radius:18px;padding:28px;border:1px solid #dbded5}
+.back{display:inline-block;margin-top:22px;color:#155955;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none}
+@media(max-width:900px){
+header .wrap{flex-wrap:wrap;padding:16px 0;gap:12px}
+nav{order:3;width:100%;justify-content:space-between}
+nav a{flex:1;justify-content:center;padding:11px 2px}
+.cards{gap:10px}.card{padding:18px}}
+@media(max-width:700px){
+main{padding-top:22px}.cards{grid-template-columns:1fr}
+.hero{min-height:300px;padding:26px 20px}.art{top:auto;height:53%}
+nav a{flex-direction:column;font-size:12px;gap:4px;border-radius:14px;white-space:nowrap}
+.card{position:relative;padding:20px 42px 20px 80px}
+.row{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%)}
+.tile{padding:12px}h3{margin:0 0 3px;font-size:18px}p{font-size:14px}
+h2{font-size:28px;margin:24px 0 14px}footer{margin-top:26px;flex-wrap:wrap;gap:10px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="office" viewBox="0 0 24 24"><path d="M2 21h20M4 21V3h11v18m0-13h5v13M8 7h3m-3 4h3m-3 4h3"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v6m-3-3h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<a class="brand" href="#panel" aria-label="Kıyı ana sayfa"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#174c49"/><circle cx="23" cy="13" r="6" fill="#ffb673"/><path d="M5 22Q12 16 19 22T33 22M5 28Q12 22 19 28T33 28" stroke="#fffefa" stroke-width="2" fill="none"/></svg>Kıyı</a>
+<nav aria-label="Ana menü"></nav><span class="status">Yerel mod</span>
+</div></header>
+<div class="wrap">
+<main>
+<section class="hero">
+<svg class="art" viewBox="0 0 1120 340" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="848" cy="133" r="85" fill="#ffa961"/>
+<path fill="#e4b887" d="M362 247Q477 174 535 196T679 179T803 185L937 209 1010 128 1120 150V340H362Z"/>
+<path fill="#94b2a1" d="M0 254Q138 220 292 252T589 216T812 219Q922 185 1001 142T1120 105V340H0Z"/>
+<path fill="#6d9b91" d="M0 258H1120V340H0Z"/>
+<path fill="#427c76" d="M0 242Q113 217 262 269Q378 300 567 233Q644 207 746 226L906 258H0Z"/>
+<path fill="#215c58" d="M1120 134Q1064 133 997 183T843 231L719 264Q913 267 984 282L1120 294Z"/>
+<path stroke="#f6d9a9" stroke-width="3" stroke-linecap="round" d="M692 274h126m-202 9h146m-57 11h98m-143 8h73m34-19h33"/>
+<path fill="#123f40" d="M0 256Q95 245 226 294T555 340H0ZM1120 231Q1032 269 916 290T716 340H1120Z"/>
+<path fill="none" stroke="#254b47" stroke-width="2.6" stroke-linecap="round" d="M636 97q11-3 19 6 4-10 15-12m18-29q8-1 12 5 3-8 10-9m-8 64q8-2 13 5 3-8 11-10"/>
+</svg>
+<div class="label" id="eyebrow"></div>
+<h1 tabindex="-1"></h1>
+<time></time>
+</section>
+<section id="home"><h2>Çalışma alanların</h2><div class="cards"></div></section>
+<section id="info" hidden><h2></h2><div class="detail"><p></p><a class="back" href="#panel">Panele dön</a></div></section>
+</main>
+<footer><span>Kıyı · Kişisel merkez</span><span>Çevrimdışı kullanım</span></footer>
+</div>
+<script>
+const pages=[
+ ['panel','Panel','grid'],
+ ['masaustu','Masaüstü','screen','Dosya ve uygulama kısayolları','Faz 5','Kendi dosyalarını ve uygulamalarını seçip buraya kısayol ekleyebileceksin.'],
+ ['sanal-ofis','Sanal Ofis','office','Ekip ve görev takibi','Faz 6 ve 7','Müdür, Geliştirici, Testçi ve Hata Ayıklayıcıya görev atayabilecek ve işlerin durumunu canlı takip edebileceksin.'],
+ ['asistan','Asistan','star','Türkçe sohbet ve not özetleri','Faz 8 ve 9','Asistana soru sorabilecek, notlarını özetletebilecek ve onayınla görev ekletebileceksin.']
+];
+const el=s=>document.querySelector(s);
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+for(const [id,name,symbol,desc] of pages){
+ el('nav').insertAdjacentHTML('beforeend','<a href="#'+id+'">'+icon(symbol)+name+'</a>');
+ if(desc) el('.cards').insertAdjacentHTML('beforeend','<a class="card" href="#'+id+'"><div class="row"><span class="tile">'+icon(symbol)+'</span>'+icon('arrow')+'</div><h3>'+name+'</h3><p>'+desc+'</p></a>');
+}
+function clock(){
+ const now=new Date(), hour=now.getHours();
+ el('time').textContent=now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ el('time').dateTime=now.toISOString();
+ if(!el('#home').hidden){
+  el('#eyebrow').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  el('h1').textContent=hour<5?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar';
+ }
+}
+function render(event){
+ const [id,name,,desc,phase,description]=pages.find(p=>p[0]===location.hash.slice(1))||pages[0];
+ document.title=name+' · Kıyı';
+ for(const a of document.querySelectorAll('nav a')) {
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ el('#home').hidden=!!desc;
+ el('#info').hidden=!desc;
+ if(desc){
+  el('#eyebrow').textContent='Yakında · '+phase;
+  el('h1').textContent=name;
+  el('#info h2').textContent=desc;
+  el('#info p').textContent=description;
+ }
+ clock();
+ if(event){el('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',render);
+render();
+setInterval(clock,1000);
+</script>
+</html>
